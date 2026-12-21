@@ -2,10 +2,10 @@
 
 Planetary positions from JPL DE440 for astrology, in Swift and Python. MIT.
 
-**1.1.0 released; 1.1.1 per-day solar conditioning under review.** Swift and Python provide
+Swift and Python provide
 planetary positions, explicit ayanamsa anchors, calendars and time scales,
 sidereal time, chart angles, Sun/Moon rise and set, and global solar/lunar
-eclipse searches. The maintainer published 1.1.0; this milestone does not publish a package or tag.
+eclipse searches.
 
 Positions and events raise typed coverage errors; there is no analytic
 fallback. Angles and sidereal time need no kernel. Historical ayanamsa

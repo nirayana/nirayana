@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- First public source release from the reviewed snapshot.
+- Includes the public validation set. External comparison files pending redistribution clearance are excluded.
+
 ## 1.1.1 — prepared, not published
 
 - Replaces the fixed 60-degree solar batch cutoff with per-day hour-angle conditioning and altitude-rate guards, checked even when previous days supply seeds.
