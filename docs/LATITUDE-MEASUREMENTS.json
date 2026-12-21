@@ -1,0 +1,1429 @@
+{
+  "audit": [
+    {
+      "site": "Agra",
+      "latitude": 27.15,
+      "longitude": 78.0081,
+      "predicted_days": 276,
+      "scan_days": 89,
+      "changed_times": 0,
+      "maximum_movement_seconds": 0.0,
+      "maximum_scan_difference_seconds": 4.4825023692851573e-07,
+      "maximum_language_difference_seconds": 1.614188782639303e-08,
+      "maximum_clearance_degrees": 1.6305702343899497e-09,
+      "status_changes": 0
+    },
+    {
+      "site": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "predicted_days": 335,
+      "scan_days": 30,
+      "changed_times": 670,
+      "maximum_movement_seconds": 4.48652315299114e-07,
+      "maximum_scan_difference_seconds": 4.48652315299114e-07,
+      "maximum_language_difference_seconds": 5.001423275530215e-07,
+      "maximum_clearance_degrees": 2.9389324307516063e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "Tromso",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "predicted_days": 213,
+      "scan_days": 152,
+      "changed_times": 426,
+      "maximum_movement_seconds": 4.768153871737013e-07,
+      "maximum_scan_difference_seconds": 4.768153871737013e-07,
+      "maximum_language_difference_seconds": 4.998753411200596e-07,
+      "maximum_clearance_degrees": 2.2213886285982198e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "latitude-55.0",
+      "latitude": 55,
+      "longitude": 0,
+      "predicted_days": 365,
+      "scan_days": 0,
+      "changed_times": 0,
+      "maximum_movement_seconds": 0.0,
+      "maximum_scan_difference_seconds": 5.767610389284528e-07,
+      "maximum_language_difference_seconds": 8.633094239485217e-10,
+      "maximum_clearance_degrees": 2.918741914825773e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "latitude-57.5",
+      "latitude": 57.5,
+      "longitude": 0,
+      "predicted_days": 365,
+      "scan_days": 0,
+      "changed_times": 0,
+      "maximum_movement_seconds": 0.0,
+      "maximum_scan_difference_seconds": 5.166171490600391e-07,
+      "maximum_language_difference_seconds": 8.185452315956354e-10,
+      "maximum_clearance_degrees": 2.726037173772511e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "latitude-60.0",
+      "latitude": 60,
+      "longitude": 0,
+      "predicted_days": 365,
+      "scan_days": 0,
+      "changed_times": 0,
+      "maximum_movement_seconds": 0.0,
+      "maximum_scan_difference_seconds": 4.656179442008579e-07,
+      "maximum_language_difference_seconds": 1.8097523479809752e-09,
+      "maximum_clearance_degrees": 2.5848767570835207e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "latitude-62.5",
+      "latitude": 62.5,
+      "longitude": 0,
+      "predicted_days": 365,
+      "scan_days": 0,
+      "changed_times": 730,
+      "maximum_movement_seconds": 5.422350568551337e-07,
+      "maximum_scan_difference_seconds": 5.422350568551337e-07,
+      "maximum_language_difference_seconds": 8.057554623519536e-10,
+      "maximum_clearance_degrees": 2.359539230667451e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "latitude-65.0",
+      "latitude": 65,
+      "longitude": 0,
+      "predicted_days": 322,
+      "scan_days": 43,
+      "changed_times": 644,
+      "maximum_movement_seconds": 4.900080341485591e-07,
+      "maximum_scan_difference_seconds": 4.900080341485591e-07,
+      "maximum_language_difference_seconds": 4.999664682259208e-07,
+      "maximum_clearance_degrees": 3.2951685824400556e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "latitude-67.5",
+      "latitude": 67.5,
+      "longitude": 0,
+      "predicted_days": 249,
+      "scan_days": 116,
+      "changed_times": 498,
+      "maximum_movement_seconds": 4.798465624844539e-07,
+      "maximum_scan_difference_seconds": 4.798465624844539e-07,
+      "maximum_language_difference_seconds": 5.002334546588827e-07,
+      "maximum_clearance_degrees": 2.8951829822432273e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "latitude-70.0",
+      "latitude": 70,
+      "longitude": 0,
+      "predicted_days": 208,
+      "scan_days": 157,
+      "changed_times": 416,
+      "maximum_movement_seconds": 3.753925170713046e-07,
+      "maximum_scan_difference_seconds": 3.753925170713046e-07,
+      "maximum_language_difference_seconds": 7.897682507973514e-10,
+      "maximum_clearance_degrees": 1.993534226585325e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "Vostok",
+      "latitude": -78.4645,
+      "longitude": 106.8375,
+      "predicted_days": 85,
+      "scan_days": 280,
+      "changed_times": 169,
+      "maximum_movement_seconds": 4.7418069470950286e-07,
+      "maximum_scan_difference_seconds": 4.7418069470950286e-07,
+      "maximum_language_difference_seconds": 5.499600774783175e-10,
+      "maximum_clearance_degrees": 2.062183757089997e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "south-65",
+      "latitude": -65,
+      "longitude": 0,
+      "predicted_days": 324,
+      "scan_days": 41,
+      "changed_times": 648,
+      "maximum_movement_seconds": 5.150056381353352e-07,
+      "maximum_scan_difference_seconds": 5.150056381353352e-07,
+      "maximum_language_difference_seconds": 8.185452315956354e-10,
+      "maximum_clearance_degrees": 2.5781332624319475e-10,
+      "status_changes": 0
+    },
+    {
+      "site": "north-89.5",
+      "latitude": 89.5,
+      "longitude": 0,
+      "predicted_days": 0,
+      "scan_days": 365,
+      "changed_times": 0,
+      "maximum_movement_seconds": 0.0,
+      "maximum_scan_difference_seconds": 0.0,
+      "maximum_language_difference_seconds": 0.0,
+      "maximum_clearance_degrees": 1.0097034319755949e-11,
+      "status_changes": 0
+    },
+    {
+      "site": "south-89.5",
+      "latitude": -89.5,
+      "longitude": 0,
+      "predicted_days": 0,
+      "scan_days": 365,
+      "changed_times": 0,
+      "maximum_movement_seconds": 0.0,
+      "maximum_scan_difference_seconds": 0.0,
+      "maximum_language_difference_seconds": 0.0,
+      "maximum_clearance_degrees": 9.652501020696036e-12,
+      "status_changes": 0
+    }
+  ],
+  "timings": {
+    "before": [
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 0,
+        "seconds": 0.197209333,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.79284616485,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 0,
+        "seconds": 0.674477917,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338596937,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 0,
+        "seconds": 0.626412542,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.04740825,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.048685834,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.047598709,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899749994103,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.662208375,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499481,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.670973209,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.64456912041,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.654360958,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405182,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.620747917,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 1,
+        "seconds": 0.194767708,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.79284616485,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 1,
+        "seconds": 0.677331625,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338596937,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 1,
+        "seconds": 0.626809334,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.047243458,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.048565458,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.048591042,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899749994103,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.667218084,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499481,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.6786235,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.64456912041,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.656182625,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405182,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.619680334,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 2,
+        "seconds": 0.197442417,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.79284616485,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 2,
+        "seconds": 0.661636208,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338596937,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 2,
+        "seconds": 0.6175555,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.046135333,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.046590125,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.048040333,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899749994103,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.667702834,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499481,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.664862667,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.64456912041,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.639134583,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405182,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.614748125,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 3,
+        "seconds": 0.193118667,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.79284616485,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 3,
+        "seconds": 0.683729875,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338596937,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 3,
+        "seconds": 0.627818625,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.047369292,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.047275292,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.047854209,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899749994103,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.67299625,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499481,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.680357625,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.64456912041,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.660891208,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405182,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.632700333,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 4,
+        "seconds": 0.190103791,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.79284616485,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 4,
+        "seconds": 0.673586209,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338596937,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 4,
+        "seconds": 0.62302775,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.047950666,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.047602959,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.049093334,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899749994103,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.675435542,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499481,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.673220417,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.64456912041,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.652797458,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405182,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.617235666,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      }
+    ],
+    "after": [
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 0,
+        "seconds": 0.200058375,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.792846163291,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 0,
+        "seconds": 0.102160625,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338597518,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 0,
+        "seconds": 0.268201083,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.047583375,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.048121583,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.04812625,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89974999163,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.050228708,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499268,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.129010417,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.644569119054,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.23754425,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405074,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 0,
+        "seconds": 0.28231975,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 1,
+        "seconds": 0.194110041,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.792846163291,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 1,
+        "seconds": 0.101588,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338597518,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 1,
+        "seconds": 0.268315417,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.04658175,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.04715525,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.048274708,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89974999163,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.049228792,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499268,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.12828025,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.644569119054,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.240680208,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405074,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 1,
+        "seconds": 0.28093175,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 2,
+        "seconds": 0.194763209,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.792846163291,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 2,
+        "seconds": 0.102727917,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338597518,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 2,
+        "seconds": 0.269989208,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.046018084,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.047126292,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.048857667,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89974999163,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.0510145,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499268,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.132242375,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.644569119054,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.241714834,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405074,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 2,
+        "seconds": 0.282787417,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 3,
+        "seconds": 0.198191292,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.792846163291,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 3,
+        "seconds": 0.104614167,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338597518,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 3,
+        "seconds": 0.274376958,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.046225125,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.0486225,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.048483208,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89974999163,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.050123792,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499268,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.131432375,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.644569119054,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.240664792,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405074,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 3,
+        "seconds": 0.286357833,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 6259.509208884854,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 4,
+        "seconds": 0.196111375,
+        "site": "Agra",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 9467.792846163291,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 4,
+        "seconds": 0.105184583,
+        "site": "Reykjavik",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5494.701338597518,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 4,
+        "seconds": 0.269779583,
+        "site": "Tromso",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899941840189,
+        "latitude": 55,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.045194375,
+        "site": "latitude-55.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89988380574,
+        "latitude": 57.5,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.04683675,
+        "site": "latitude-57.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899820249653,
+        "latitude": 60,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.047322166,
+        "site": "latitude-60.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.89974999163,
+        "latitude": 62.5,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.049755791,
+        "site": "latitude-62.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 8759.899671499268,
+        "latitude": 65,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.130122958,
+        "site": "latitude-65.0",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 7413.644569119054,
+        "latitude": 67.5,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.241993083,
+        "site": "latitude-67.5",
+        "window_start": "ut_midnight"
+      },
+      {
+        "checksum": 5783.118684405074,
+        "latitude": 70,
+        "longitude": 0,
+        "run": 4,
+        "seconds": 0.275857292,
+        "site": "latitude-70.0",
+        "window_start": "ut_midnight"
+      }
+    ]
+  },
+  "medians_ms": [
+    {
+      "site": "Agra",
+      "before": 194.767708,
+      "after": 196.111375
+    },
+    {
+      "site": "Reykjavik",
+      "before": 674.477917,
+      "after": 102.727917
+    },
+    {
+      "site": "Tromso",
+      "before": 626.4125419999999,
+      "after": 269.779583
+    },
+    {
+      "site": "latitude-55.0",
+      "before": 47.369292,
+      "after": 46.225125
+    },
+    {
+      "site": "latitude-57.5",
+      "before": 47.602959,
+      "after": 47.15525
+    },
+    {
+      "site": "latitude-60.0",
+      "before": 48.040333,
+      "after": 48.274708
+    },
+    {
+      "site": "latitude-62.5",
+      "before": 667.7028339999999,
+      "after": 50.123792
+    },
+    {
+      "site": "latitude-65.0",
+      "before": 673.220417,
+      "after": 130.122958
+    },
+    {
+      "site": "latitude-67.5",
+      "before": 654.3609580000001,
+      "after": 240.680208
+    },
+    {
+      "site": "latitude-70.0",
+      "before": 619.680334,
+      "after": 282.31975
+    }
+  ],
+  "mean_midnight_timings": {
+    "before": [
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 0,
+        "seconds": 0.041293166,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166256,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 0,
+        "seconds": 0.670152292,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401202486,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 0,
+        "seconds": 0.620225958,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 1,
+        "seconds": 0.043692209,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166256,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 1,
+        "seconds": 0.664185541,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401202486,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 1,
+        "seconds": 0.615181958,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 2,
+        "seconds": 0.041006542,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166256,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 2,
+        "seconds": 0.681577959,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401202486,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 2,
+        "seconds": 0.633807292,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 3,
+        "seconds": 0.041088583,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166256,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 3,
+        "seconds": 0.6712295,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401202486,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 3,
+        "seconds": 0.62797875,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 4,
+        "seconds": 0.040642125,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166256,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 4,
+        "seconds": 0.682835708,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401202486,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 4,
+        "seconds": 0.627605416,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      }
+    ],
+    "after": [
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 0,
+        "seconds": 0.04090925,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166673,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 0,
+        "seconds": 0.103321334,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401201836,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 0,
+        "seconds": 0.269394416,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 1,
+        "seconds": 0.042618708,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166673,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 1,
+        "seconds": 0.10669525,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401201836,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 1,
+        "seconds": 0.361954208,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 2,
+        "seconds": 0.122126917,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166673,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 2,
+        "seconds": 0.158558083,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401201836,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 2,
+        "seconds": 0.321777375,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 3,
+        "seconds": 0.044332167,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166673,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 3,
+        "seconds": 0.11291275,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401201836,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 3,
+        "seconds": 0.27428675,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 6283.50700993303,
+        "latitude": 27.15,
+        "longitude": 78.0081,
+        "run": 4,
+        "seconds": 0.042729959,
+        "site": "Agra",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 9491.772665166673,
+        "latitude": 64.1466,
+        "longitude": -21.9426,
+        "run": 4,
+        "seconds": 0.107815959,
+        "site": "Reykjavik",
+        "window_start": "local_mean_midnight"
+      },
+      {
+        "checksum": 5518.698401201836,
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "run": 4,
+        "seconds": 0.276759625,
+        "site": "Tromso",
+        "window_start": "local_mean_midnight"
+      }
+    ]
+  },
+  "environment": {
+    "processor": "Apple M4 Max",
+    "configuration": "native release Swift, single thread",
+    "kernel": "full DE440, open excluded",
+    "days": 365,
+    "start": "2025-01-01 UT1 midnight; mean-midnight variant subtracts longitude/15 hours",
+    "event_options": "defaults: upper limb, Bennett, 1010 hPa, 10 C, sea level, default published delta T",
+    "before_commit": "23fc12e"
+  }
+}

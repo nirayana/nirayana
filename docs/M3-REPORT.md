@@ -1,0 +1,204 @@
+# M3: sidereal time and chart angles
+
+**Follow-up:** external validation is now imported; mean-equinox sidereal
+output is the default, with the prior behavior retained explicitly. See
+[M3-FOLLOWUP.md](M3-FOLLOWUP.md) for the current API, hashes, results and
+longitude-normalization difference. The initial measurements below are
+retained as a dated baseline; its external-keys-pending statement is superseded.
+
+M3 adds GMST/GAST, local sidereal time, Ascendant, MC, ARMC and twelve
+whole-sign cusps in Swift and Python. Inputs retain split UT1 and TT, pinned
+per-row ΔT, east-positive longitude and explicit tropical/sidereal choices.
+All five fitted J2000 modes remain opt-in, with provenance **fitted to a
+reference implementation at J2000, not published**. The angle series API
+supports the app's 121 one-minute instants at one location.
+
+Branch `m3-angles` starts at accepted M2 head
+`a056a26f1f969a3d885fbde5737fe90fa3be75d0`. M2 PR #2 was still open/unmerged
+when this branch was created, so the diff into main includes that dependency.
+No M4 work, releases, tags, main push or merge is included.
+
+## Geometry and conventions
+
+The pre-implementation specification is [ANGLES.md](ANGLES.md), summarized
+with equations in [SPEC.md](SPEC.md). The Ascendant is the ecliptic/horizon
+intersection with positive east projection (strictly rising); MC is the
+upper-meridian intersection (hour angle zero). True obliquity and the full
+IAU 2006/2000A equation of the origins enter once. An optional ayanamsa shifts
+Ascendant/MC, never ARMC. Cusps follow the final Ascendant's sign exactly,
+even when MC and Ascendant occupy the same sign at high latitudes.
+
+Both hemispheres through ±89° are covered. Exact ±90° produces a typed pole
+error. Coincidence or tangency produces a distinct typed undefined-Ascendant
+error, with a documented 64*2^-52 numerical guard. Across a polar tangency the
+strictly rising branch can change by 180°; a continuous fabricated branch
+would no longer satisfy the stated definition. Latitude specifies the adopted
+zenith without polar motion or deflection of the vertical. No open M3 decision
+blocks use; these defaults are explicit. Published historical ayanamsa sourcing
+and M2 position-series throughput remain separate outstanding work.
+
+## Independent JPL checks and their limits
+
+All 13 official query parameter sets, full responses, timestamps and hashes
+are in `tests/references/horizons-m3.json`; `tools/horizons_m3.py` regenerates
+the numeric keys without network access. Sources: the
+[JPL Horizons manual](https://ssd.jpl.nasa.gov/horizons/manual.html) and
+[IERS Conventions chapter 5](https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf).
+
+Horizons' native quantity 7 uses its IAU76/80 date frame and observed Earth
+orientation. Its local meridian also includes polar motion, which matters
+strongly near the poles. Direct native comparison has 246/324 differences
+above 0.01 s, with a 1.724637365 s maximum at +89°. Those observations and
+unadjusted per-latitude residuals are retained in
+[DIAGNOSTIC-M3-NATIVE.md](DIAGNOSTIC-M3-NATIVE.md). They are not relabeled as
+passing IAU 2006/no-polar-motion keys, and no correction was fitted to them.
+
+For the matching convention, request the geometric ICRF Earth-center vector
+relative to a zero-altitude equatorial site at longitude zero. Reverse it to
+obtain the site vector, rotate by ERFA `pnm06a(TT)`, then project onto the
+true-equatorial plane. The equatorial site puts first-order polar motion in
+the vertical component; projection removes that term, leaving only second-order
+effects. Its azimuth supplies the independent Greenwich orientation; add the
+specified east longitude to obtain local hours. Queries pin TDB using recorded
+TDB−UT/DUT1 and the row's constant ΔT. Scalar TDB query precision contributes
+roughly tens of microseconds; no claim is made below that time resolution.
+
+For Ascendant and MC, independently search the full ecliptic by bisection of
+ERFA `hd2ae` altitude and equatorial hour angle. Select eastern-horizon and
+upper-meridian roots. This uses no Nirayana angle outputs and a different
+geometry algorithm. ERFA frame conversion is shared by both paths: these
+checks independently validate JPL-derived orientation and analytic geometry,
+not the accuracy of ERFA's own published frame model. Horizons does not provide
+direct Ascendant/MC observables.
+
+The 324 chart rows comprise 36 primary epochs (1900, 2000, 2025; March, June,
+September, December; three daily hours), each at nine sites through ±89°.
+They provide 108 nonpolar and 216 polar cases; the latter band starts at |phi|
+>=66°. Local sidereal rows share these 36 Greenwich observations, so 324 is a
+location/epoch count, not 324 independent Greenwich observations. GMST also
+has structural checks against the documented ERFA routine, with UT1/TT
+separation and 33 ms input perturbations. No external M3 validation-team keys
+have been supplied or claimed.
+
+## Tolerance results
+
+The following are generated by `tools/validate_vectors.py`. Angle tolerance
+is 0.5 arcsec for Ascendant/MC/ARMC; cusp boundaries are exact; time tolerance
+is 0.01 seconds. The same 648 orientation keys pass in both languages.
+
+
+
+| Function | Unit | Count | Maximum error | 99th percentile | Failures |
+| --- | --- | ---: | ---: | ---: | ---: |
+| angles | arcsec (armc) | 324 | 0.00035646017977342126 | 0.00035646017977342126 | 0 |
+| angles | arcsec (ascendant) | 324 | 0.00043053494209743803 | 0.00035903951811633306 | 0 |
+| angles | arcsec (cusp) | 3888 | 0 | 0 | 0 |
+| angles | arcsec (mc) | 324 | 0.00038851676436024718 | 0.00037605830129905371 | 0 |
+| sidereal_time | s | 324 | 2.3764011558569109e-05 | 2.3764011558569109e-05 | 0 |
+
+### Angles nonpolar: truth
+
+| Function | Unit | Count | Maximum error | 99th percentile | Failures |
+| --- | --- | ---: | ---: | ---: | ---: |
+| angles | arcsec (armc) | 108 | 0.00035646017977342126 | 0.00035646017977342126 | 0 |
+| angles | arcsec (ascendant) | 108 | 0.00043053494209743803 | 0.00037605420857289573 | 0 |
+| angles | arcsec (cusp) | 1296 | 0 | 0 | 0 |
+| angles | arcsec (mc) | 108 | 0.00038851676436024718 | 0.00037245127941787359 | 0 |
+
+### Angles polar: truth
+
+| Function | Unit | Count | Maximum error | 99th percentile | Failures |
+| --- | --- | ---: | ---: | ---: | ---: |
+| angles | arcsec (armc) | 216 | 0.00035646017977342126 | 0.00035646017977342126 | 0 |
+| angles | arcsec (ascendant) | 216 | 0.00018431530861562351 | 0.00017789504909160314 | 0 |
+| angles | arcsec (cusp) | 2592 | 0 | 0 | 0 |
+| angles | arcsec (mc) | 216 | 0.00038640307593595935 | 0.00037605830129905371 | 0 |
+
+## Carried-over M2 heliocentric discrepancy: closed
+
+Mercury, Venus and Mars were queried at the reference's six probe epochs
+each (18 cases, 1905–1995), with Sun center `500@10`, apparent ICRF quantity
+45, distance 20, TDB−UT 30 and DUT1 49. Convert ICRF to the IAU 2006 ecliptic
+and nutated equinox of date explicitly. Horizons' non-Earth-observer quantity
+31 uses fixed J2000 ecliptic axes and is not used for the of-date comparison.
+JPL supplies DE441; Nirayana uses DE440, as in the M2 checks.
+
+Nirayana uses Sun at reception as origin and iterates the planet's emission
+time for light travel to that origin. Aberration uses the Sun's reception
+barycentric velocity; self-deflection at the solar origin is omitted. This
+existing convention is unchanged. All 18 cases pass; longitude maximum and
+P99 are **0.0000029093144 arcsec**, latitude maximum 0.0000018960116 arcsec,
+and distance maximum 1.09629e-12 au. See
+[VALIDATION-HELIOCENTRIC-CLOSURE.md](VALIDATION-HELIOCENTRIC-CLOSURE.md).
+
+The reference's measured heliocentric longitude residual reaches
+**0.6416718334 arcsec**. It is classified **reference convention-divergent**
+and the carried item is closed for these probes. No production position
+change or empirical fit was needed. The immutable M2 keys and their original
+14 failing angular comparisons stay visible in the historical report; closing
+the convention issue does not rewrite that evidence. Six in-subset cases run
+in CI; all 18 run locally with full DE440.
+
+## Cross-language agreement and throughput
+
+
+3,168 cases: 1850, 2000 and 2145; both equinoxes and solstices; four daily
+hours; eleven latitudes through ±89°; tropical and all five fitted ayanamsas,
+with/without nutation; constant ΔT 0, −1, 64 and 6,400 seconds.
+These are language comparisons, not independent scientific keys.
+
+| Field | Count | Maximum relative error | P99 | Failures > 1e-12 |
+| --- | ---: | ---: | ---: | ---: |
+| Ascendant | 3168 | 1.4102818629241291e-16 | 0 | 0 |
+| MC | 3168 | 0 | 0 | 0 |
+| ARMC | 3168 | 0 | 0 | 0 |
+| GMST | 3168 | 0 | 0 | 0 |
+| GAST | 3168 | 0 | 0 | 0 |
+| cusps | 38016 | 0 | 0 | 0 |
+
+Swift optimized, single-threaded, arm64. Each measurement evaluates
+500 distinct two-hour windows, 121 one-minute instants per window (60,500 angles).
+Includes Instant construction, full IAU 2006/2000A, Ascendant/MC/ARMC, all
+twelve cusps and result allocation. Kernel opening is outside the timed region.
+Scalar and batch checksums agree exactly. No M3 throughput target is specified.
+
+| Latitude | Mode | Angles/s | Seconds |
+| ---: | --- | ---: | ---: |
+| 27.15 | scalar | 72,695 | 0.832246 |
+| 27.15 | batch | 73,887 | 0.818823 |
+| 85 | scalar | 74,832 | 0.808475 |
+| 85 | batch | 74,879 | 0.807966 |
+
+The batch validates the location and computes its latitude trigonometry once.
+Every distinct instant still requires a full orientation; no time interpolation or
+mutable cache is used. M2 position-series optimization remains deferred to M6.
+
+## Regression and reproducibility
+
+- Full-data local run: **200 Python tests and 36 Swift tests pass**, including
+  11,354 JPL testpo components and the full-range M2 Horizons checks.
+- M3 language comparison: 53,856 scalar fields, maximum relative error
+  1.4103e-16; cusps exact. Existing M2 language parity is also rerun unchanged.
+- Clean-room naming/SPDX/file-size checks pass; 35 ERFA routines match both
+  the pinned release bytes and the M3 SHA-256 inventory. No excluded source
+  was read; only official JPL records and permissive ERFA sources were used.
+- CI covers Python 3.10/3.13, Swift macOS/Linux, and both M2/M3 language probes.
+  Full ephemerides and build artifacts remain outside the repository.
+
+```sh
+python3 -m pytest python/tests
+swift test --scratch-path /tmp/nirayana-build
+swift build -c release --scratch-path /tmp/nirayana-build
+python3 bench/m3.py --probe /tmp/nirayana-build/release/NirayanaProbe
+python3 tools/check_clean.py
+```
+
+See [VECTORS.md](VECTORS.md) for report commands and constant-ΔT/error-row
+contracts. Unknown functions and unsupported conventions fail. Reports contain
+count, maximum, nearest-rank P99 and failures, with the explicit polar split.
+
+- [x] Clean-room source restrictions followed; maintainer-supplied numeric M2
+  compatibility keys retained with provenance, no excluded source or wrappers.
+- [x] Sources and applicable licences recorded.
+- [x] Commits carry Developer Certificate of Origin sign-offs.
+- [x] No large ephemeris data, credentials or personal filesystem paths included.

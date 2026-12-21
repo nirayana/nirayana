@@ -1,0 +1,478 @@
+{
+  "positions": [
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "default_moon",
+      "positions_per_second": 17271.184491200336,
+      "seconds": 0.578999084
+    },
+    {
+      "checksum": 2275329.3911583265,
+      "count": 10000,
+      "mode": "default_mix",
+      "positions_per_second": 18289.411196511974,
+      "seconds": 0.546764458
+    },
+    {
+      "checksum": 2198134.266330673,
+      "count": 10000,
+      "mode": "no_frame",
+      "positions_per_second": 39436.14857297654,
+      "seconds": 0.253574458
+    },
+    {
+      "checksum": 2198136.1384017156,
+      "count": 10000,
+      "mode": "geometric",
+      "positions_per_second": 77852.996228614,
+      "seconds": 0.128447208
+    },
+    {
+      "checksum": -1.0772100052230387,
+      "count": 10000,
+      "mode": "time_only",
+      "positions_per_second": 500034.3773634438,
+      "seconds": 0.019998625
+    },
+    {
+      "checksum": 2272186.2994292635,
+      "count": 10000,
+      "mode": "scalar_same_instant",
+      "positions_per_second": 19030.4040715991,
+      "seconds": 0.525474917
+    },
+    {
+      "checksum": 2272186.2994292635,
+      "count": 10000,
+      "mode": "batch_same_instant",
+      "positions_per_second": 73053.02279710893,
+      "seconds": 0.136886875
+    },
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "scalar_series",
+      "positions_per_second": 17483.814005137512,
+      "seconds": 0.571957583
+    },
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "batch_series",
+      "positions_per_second": 17306.34401369606,
+      "seconds": 0.577822791
+    },
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "default_moon",
+      "positions_per_second": 17118.184927902414,
+      "seconds": 0.584174084
+    },
+    {
+      "checksum": 2275329.3911583265,
+      "count": 10000,
+      "mode": "default_mix",
+      "positions_per_second": 18644.622910236318,
+      "seconds": 0.536347667
+    },
+    {
+      "checksum": 2198134.266330673,
+      "count": 10000,
+      "mode": "no_frame",
+      "positions_per_second": 39560.63953729876,
+      "seconds": 0.2527765
+    },
+    {
+      "checksum": 2198136.1384017156,
+      "count": 10000,
+      "mode": "geometric",
+      "positions_per_second": 77748.58206217835,
+      "seconds": 0.128619709
+    },
+    {
+      "checksum": -1.0772100052230387,
+      "count": 10000,
+      "mode": "time_only",
+      "positions_per_second": 500394.060322504,
+      "seconds": 0.01998425
+    },
+    {
+      "checksum": 2272186.2994292635,
+      "count": 10000,
+      "mode": "scalar_same_instant",
+      "positions_per_second": 19238.93652930547,
+      "seconds": 0.51977925
+    },
+    {
+      "checksum": 2272186.2994292635,
+      "count": 10000,
+      "mode": "batch_same_instant",
+      "positions_per_second": 72776.29748767124,
+      "seconds": 0.137407375
+    },
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "scalar_series",
+      "positions_per_second": 17205.573917726386,
+      "seconds": 0.581207
+    },
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "batch_series",
+      "positions_per_second": 17276.386332823535,
+      "seconds": 0.57882475
+    },
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "default_moon",
+      "positions_per_second": 17156.510048460706,
+      "seconds": 0.582869125
+    },
+    {
+      "checksum": 2275329.3911583265,
+      "count": 10000,
+      "mode": "default_mix",
+      "positions_per_second": 18663.71531115213,
+      "seconds": 0.535799
+    },
+    {
+      "checksum": 2198134.266330673,
+      "count": 10000,
+      "mode": "no_frame",
+      "positions_per_second": 38841.05425325838,
+      "seconds": 0.257459541
+    },
+    {
+      "checksum": 2198136.1384017156,
+      "count": 10000,
+      "mode": "geometric",
+      "positions_per_second": 75526.25257797533,
+      "seconds": 0.132404292
+    },
+    {
+      "checksum": -1.0772100052230387,
+      "count": 10000,
+      "mode": "time_only",
+      "positions_per_second": 480823.1615594192,
+      "seconds": 0.020797667
+    },
+    {
+      "checksum": 2272186.2994292635,
+      "count": 10000,
+      "mode": "scalar_same_instant",
+      "positions_per_second": 19210.149093674674,
+      "seconds": 0.520558167
+    },
+    {
+      "checksum": 2272186.2994292635,
+      "count": 10000,
+      "mode": "batch_same_instant",
+      "positions_per_second": 72692.82055972789,
+      "seconds": 0.137565167
+    },
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "scalar_series",
+      "positions_per_second": 17295.686782777815,
+      "seconds": 0.578178833
+    },
+    {
+      "checksum": 2198095.4743953315,
+      "count": 10000,
+      "mode": "batch_series",
+      "positions_per_second": 17306.48125005697,
+      "seconds": 0.577818209
+    }
+  ],
+  "angles": [
+    {
+      "angles_per_second": 74655.3974414154,
+      "checksum": 38590993.2247976,
+      "count": 60500,
+      "latitude": 27.15,
+      "mode": "scalar",
+      "seconds": 0.810390167
+    },
+    {
+      "angles_per_second": 73880.12840239315,
+      "checksum": 38590993.2247976,
+      "count": 60500,
+      "latitude": 27.15,
+      "mode": "batch",
+      "seconds": 0.818894083
+    },
+    {
+      "angles_per_second": 74614.29877194656,
+      "checksum": 39185484.045578465,
+      "count": 60500,
+      "latitude": 85,
+      "mode": "scalar",
+      "seconds": 0.810836542
+    },
+    {
+      "angles_per_second": 73820.83043858572,
+      "checksum": 39185484.045578465,
+      "count": 60500,
+      "latitude": 85,
+      "mode": "batch",
+      "seconds": 0.819551875
+    },
+    {
+      "angles_per_second": 72657.46478890155,
+      "checksum": 38590993.2247976,
+      "count": 60500,
+      "latitude": 27.15,
+      "mode": "scalar",
+      "seconds": 0.83267425
+    },
+    {
+      "angles_per_second": 73174.67732839858,
+      "checksum": 38590993.2247976,
+      "count": 60500,
+      "latitude": 27.15,
+      "mode": "batch",
+      "seconds": 0.82678875
+    },
+    {
+      "angles_per_second": 74677.2138837995,
+      "checksum": 39185484.045578465,
+      "count": 60500,
+      "latitude": 85,
+      "mode": "scalar",
+      "seconds": 0.810153417
+    },
+    {
+      "angles_per_second": 75258.51071410823,
+      "checksum": 39185484.045578465,
+      "count": 60500,
+      "latitude": 85,
+      "mode": "batch",
+      "seconds": 0.803895791
+    },
+    {
+      "angles_per_second": 75202.12510217328,
+      "checksum": 38590993.2247976,
+      "count": 60500,
+      "latitude": 27.15,
+      "mode": "scalar",
+      "seconds": 0.804498542
+    },
+    {
+      "angles_per_second": 75280.84495996834,
+      "checksum": 38590993.2247976,
+      "count": 60500,
+      "latitude": 27.15,
+      "mode": "batch",
+      "seconds": 0.803657292
+    },
+    {
+      "angles_per_second": 74927.6344571756,
+      "checksum": 39185484.045578465,
+      "count": 60500,
+      "latitude": 85,
+      "mode": "scalar",
+      "seconds": 0.80744575
+    },
+    {
+      "angles_per_second": 74511.66761884572,
+      "checksum": 39185484.045578465,
+      "count": 60500,
+      "latitude": 85,
+      "mode": "batch",
+      "seconds": 0.811953375
+    }
+  ],
+  "events": [
+    {
+      "body": "sun",
+      "checksum": 1796427069.9958396,
+      "days": 365,
+      "days_per_second": 564.4520108506234,
+      "events": 730,
+      "seconds": 0.646644875
+    },
+    {
+      "body": "moon",
+      "checksum": 1734905579.3438432,
+      "days": 365,
+      "days_per_second": 472.568275194907,
+      "events": 705,
+      "seconds": 0.772375166
+    },
+    {
+      "body": "sun",
+      "checksum": 1796427069.9958396,
+      "days": 365,
+      "days_per_second": 557.4759269065179,
+      "events": 730,
+      "seconds": 0.654736792
+    },
+    {
+      "body": "moon",
+      "checksum": 1734905579.3438432,
+      "days": 365,
+      "days_per_second": 478.6406605241115,
+      "events": 705,
+      "seconds": 0.76257625
+    },
+    {
+      "body": "sun",
+      "checksum": 1796427069.9958396,
+      "days": 365,
+      "days_per_second": 558.6521636483507,
+      "events": 730,
+      "seconds": 0.65335825
+    },
+    {
+      "body": "moon",
+      "checksum": 1734905579.3438432,
+      "days": 365,
+      "days_per_second": 469.67595609444453,
+      "events": 705,
+      "seconds": 0.777131542
+    }
+  ],
+  "eclipses": [
+    {
+      "body": "solar",
+      "count": 4,
+      "run": 0,
+      "seconds": 0.007395709,
+      "years": 1
+    },
+    {
+      "body": "solar",
+      "count": 4,
+      "run": 1,
+      "seconds": 0.007303709,
+      "years": 1
+    },
+    {
+      "body": "solar",
+      "count": 4,
+      "run": 2,
+      "seconds": 0.007442958,
+      "years": 1
+    },
+    {
+      "body": "lunar",
+      "count": 2,
+      "run": 0,
+      "seconds": 0.007834541,
+      "years": 1
+    },
+    {
+      "body": "lunar",
+      "count": 2,
+      "run": 1,
+      "seconds": 0.007944417,
+      "years": 1
+    },
+    {
+      "body": "lunar",
+      "count": 2,
+      "run": 2,
+      "seconds": 0.007860125,
+      "years": 1
+    },
+    {
+      "body": "both",
+      "count": 6,
+      "run": 0,
+      "seconds": 0.011900542,
+      "years": 1
+    },
+    {
+      "body": "both",
+      "count": 6,
+      "run": 1,
+      "seconds": 0.011812958,
+      "years": 1
+    },
+    {
+      "body": "both",
+      "count": 6,
+      "run": 2,
+      "seconds": 0.011711542,
+      "years": 1
+    },
+    {
+      "body": "solar",
+      "count": 226,
+      "run": 0,
+      "seconds": 0.841490208,
+      "years": 100
+    },
+    {
+      "body": "solar",
+      "count": 226,
+      "run": 1,
+      "seconds": 0.835970042,
+      "years": 100
+    },
+    {
+      "body": "solar",
+      "count": 226,
+      "run": 2,
+      "seconds": 0.855879041,
+      "years": 100
+    },
+    {
+      "body": "lunar",
+      "count": 228,
+      "run": 0,
+      "seconds": 0.734799875,
+      "years": 100
+    },
+    {
+      "body": "lunar",
+      "count": 228,
+      "run": 1,
+      "seconds": 0.738837292,
+      "years": 100
+    },
+    {
+      "body": "lunar",
+      "count": 228,
+      "run": 2,
+      "seconds": 0.737382792,
+      "years": 100
+    },
+    {
+      "body": "both",
+      "count": 454,
+      "run": 0,
+      "seconds": 1.243511,
+      "years": 100
+    },
+    {
+      "body": "both",
+      "count": 454,
+      "run": 1,
+      "seconds": 1.247363083,
+      "years": 100
+    },
+    {
+      "body": "both",
+      "count": 454,
+      "run": 2,
+      "seconds": 1.247747875,
+      "years": 100
+    }
+  ],
+  "storage": {
+    "checksum": 223.32375093722897,
+    "coefficient_bytes": 4360192,
+    "resident_after_bytes": 15253504,
+    "resident_before_bytes": 5980160,
+    "resident_growth_bytes": 9273344,
+    "segments": 14,
+    "storage": "immutable copy, not memory-mapped"
+  }
+}

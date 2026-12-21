@@ -1,0 +1,16 @@
+*.bsp
+!tests/data/*.bsp
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.local/

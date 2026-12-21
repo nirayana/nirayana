@@ -1,0 +1,62 @@
+[
+  {
+    "file": "SE1801-1900.html",
+    "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE1801-1900.html",
+    "sha256": "fad2174dd56b9c663db73975a83bedc1136a4bb3a79248f6ff0fcab9f51a848f",
+    "kind": "solar"
+  },
+  {
+    "file": "SE1901-2000.html",
+    "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE1901-2000.html",
+    "sha256": "1daf90d8b3f1763a09b45cc0d838150fc09edbef711fe1be80f2e0c0d8f6d5ff",
+    "kind": "solar"
+  },
+  {
+    "file": "SE2001-2100.html",
+    "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html",
+    "sha256": "a9c08f5b4b51d5c85ccfa18d8bfccd98ec8a7d93f06e2d40691943b4105acf9e",
+    "kind": "solar"
+  },
+  {
+    "file": "SE2101-2200.html",
+    "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE2101-2200.html",
+    "sha256": "ab4ce2a70cd658daf1aa932ea978ec35785101ecf35ef448738e05f07a9bc313",
+    "kind": "solar"
+  },
+  {
+    "file": "LE1801-1900.html",
+    "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE1801-1900.html",
+    "sha256": "56be857a3c5c7088d2cc8f6370684ebabc61bb97b3209ee13602c9f1173cce34",
+    "kind": "lunar"
+  },
+  {
+    "file": "LE1901-2000.html",
+    "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE1901-2000.html",
+    "sha256": "972e37819ec3f8e8b3f48fd38a06984636f6733812a1fa2557e25600d2204532",
+    "kind": "lunar"
+  },
+  {
+    "file": "LE2001-2100.html",
+    "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html",
+    "sha256": "0f640913669a640418f05c173cea0bdeca194fcac6b5b196b6b9ab1b08122792",
+    "kind": "lunar"
+  },
+  {
+    "file": "LE2101-2200.html",
+    "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2101-2200.html",
+    "sha256": "3a6838aa16e5ebc775df2cff5a02dd955f0eafdfa3ec1b14fa122bd729041e73",
+    "kind": "lunar"
+  },
+  {
+    "file": "shadow.html",
+    "url": "https://eclipse.gsfc.nasa.gov/LEcat5/shadow.html",
+    "sha256": "95b466d625a292a16f3d6f1a3aa9e7e4fb5224a2e13b4fd9a5252ff5de20841f",
+    "kind": "conventions"
+  },
+  {
+    "file": "hybrid-1986.html",
+    "url": "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm1951/SE1986Oct03Hbeselm.html",
+    "sha256": "6806a46a4dfab656b9c4c8ed8067c02d45b597377219db43218f83cc420ff8b9",
+    "kind": "conventions"
+  }
+]

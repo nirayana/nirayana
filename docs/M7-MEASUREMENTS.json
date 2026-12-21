@@ -1,0 +1,199 @@
+{
+  "before": [
+    {
+      "checksum": 8759.900134743722,
+      "operation": "sun_year",
+      "run": 0,
+      "seconds": 0.664315292
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 0,
+      "seconds": 0.009544541
+    },
+    {
+      "checksum": 8759.900134743722,
+      "operation": "sun_year",
+      "run": 1,
+      "seconds": 0.666430791
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 1,
+      "seconds": 0.009651417
+    },
+    {
+      "checksum": 8759.900134743722,
+      "operation": "sun_year",
+      "run": 2,
+      "seconds": 0.666239542
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 2,
+      "seconds": 0.009560709
+    },
+    {
+      "checksum": 8759.900134743722,
+      "operation": "sun_year",
+      "run": 3,
+      "seconds": 0.667260959
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 3,
+      "seconds": 0.009312958
+    },
+    {
+      "checksum": 8759.900134743722,
+      "operation": "sun_year",
+      "run": 4,
+      "seconds": 0.668725583
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 4,
+      "seconds": 0.009644084
+    }
+  ],
+  "after": [
+    {
+      "checksum": 8759.900134744024,
+      "operation": "sun_year",
+      "run": 0,
+      "seconds": 0.040800167
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 0,
+      "seconds": 0.008732125
+    },
+    {
+      "checksum": 8759.900134744024,
+      "operation": "sun_year",
+      "run": 1,
+      "seconds": 0.041303584
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 1,
+      "seconds": 0.008756583
+    },
+    {
+      "checksum": 8759.900134744024,
+      "operation": "sun_year",
+      "run": 2,
+      "seconds": 0.040166417
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 2,
+      "seconds": 0.00866725
+    },
+    {
+      "checksum": 8759.900134744024,
+      "operation": "sun_year",
+      "run": 3,
+      "seconds": 0.040943583
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 3,
+      "seconds": 0.008724083
+    },
+    {
+      "checksum": 8759.900134744024,
+      "operation": "sun_year",
+      "run": 4,
+      "seconds": 0.041143167
+    },
+    {
+      "checksum": 65675.69655594602,
+      "operation": "angles_year",
+      "run": 4,
+      "seconds": 0.008782
+    }
+  ],
+  "batch_audit": [
+    {
+      "changed_split_times": 730,
+      "days": 365,
+      "latitude": 0,
+      "maximum_clearance_degrees": 3.5342151427641966e-10,
+      "maximum_seconds": 4.96281415962585e-07,
+      "status_changes": 0
+    },
+    {
+      "changed_split_times": 730,
+      "days": 365,
+      "latitude": 45,
+      "maximum_clearance_degrees": 3.5275515841703964e-10,
+      "maximum_seconds": 4.6887613791568583e-07,
+      "status_changes": 0
+    },
+    {
+      "changed_split_times": 730,
+      "days": 365,
+      "latitude": 60,
+      "maximum_clearance_degrees": 2.5848767570835207e-10,
+      "maximum_seconds": 4.656179442008579e-07,
+      "status_changes": 0
+    },
+    {
+      "changed_split_times": 0,
+      "days": 365,
+      "latitude": 64.1466,
+      "maximum_clearance_degrees": 8.50387649187212e-10,
+      "maximum_seconds": 0,
+      "status_changes": 0
+    },
+    {
+      "changed_split_times": 0,
+      "days": 365,
+      "latitude": -78.4645,
+      "maximum_clearance_degrees": 2.437308133096394e-10,
+      "maximum_seconds": 0,
+      "status_changes": 0
+    }
+  ],
+  "language_parity": {
+    "events": 730,
+    "maximum_orientation_degrees": 0.0,
+    "maximum_seconds": 8.402878393098945e-09,
+    "orientation_fields": 12
+  },
+  "environment": {
+    "cpu": "Apple M4 Max",
+    "build": "Swift release, single thread",
+    "start": "2025-01-01 UT1",
+    "days": 365,
+    "latitude": 45,
+    "longitude": 0,
+    "delta_t": "default published",
+    "event_options": "defaults: upper limb, Bennett, 1010 hPa, 10 C, sea level, zero horizon",
+    "kernel": "full DE440; kernel open excluded"
+  },
+  "profiles": {
+    "before": {
+      "total_samples": 3615,
+      "nutation_samples": 2146,
+      "altitude_samples": 3133,
+      "annual_full_altitude_calls": 33039
+    },
+    "after": {
+      "total_samples": 3741,
+      "nutation_samples": 2106,
+      "altitude_samples": 2896,
+      "annual_full_altitude_calls": 1584
+    }
+  }
+}

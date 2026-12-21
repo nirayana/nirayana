@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: MIT
+name: Ephemeris
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install './python[test]'
+      - run: python tools/check_clean.py
+      - run: python tools/release_gate.py --tier pr
+      - run: python -m pytest python/tests -v
+  swift:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: sh tools/check_ios.sh
+      - run: swift build --scratch-path "$RUNNER_TEMP/nirayana-build"
+      - run: swift test --scratch-path "$RUNNER_TEMP/nirayana-build"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install './python[test]'
+      - run: swift build -c release --scratch-path "$RUNNER_TEMP/nirayana-build"
+      - run: python bench/m3.py --probe "$RUNNER_TEMP/nirayana-build/release/NirayanaProbe" --report "$RUNNER_TEMP/m3-parity.md"
+      - run: python bench/latitude.py --probe "$RUNNER_TEMP/nirayana-build/release/NirayanaProbe"
+      - run: python bench/adoption_parity.py --probe "$RUNNER_TEMP/nirayana-build/release/NirayanaProbe"
+      - run: python bench/m5.py --probe "$RUNNER_TEMP/nirayana-build/release/NirayanaProbe" --report "$RUNNER_TEMP/m5-parity.md"
+  swift-linux:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y python3
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: swift test --scratch-path /tmp/nirayana-build
+
+  release-gate:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install './python[test]'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/nirayana/release/a4ce9bf9b3282becc9f4b2ac3cebe03a2ae7599981aabd7265fd8482fff7c4b5
+          key: jpl-de440-a4ce9bf9b3282becc9f4b2ac3cebe03a2ae7599981aabd7265fd8482fff7c4b5
+      - run: python tools/release_gate.py --kernel-name de440.bsp --report release-gate.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-gate
+          path: release-gate.md

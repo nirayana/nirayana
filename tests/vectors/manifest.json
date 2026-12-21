@@ -1,0 +1,78 @@
+{
+  "files": [
+    {
+      "name": "calendar-horizons.jsonl",
+      "sha256": "eb7b1f585bc9da7704b944969a7efcd9e4ddba0a870357c7af26d4095ae5b0e0",
+      "rows": 12,
+      "validation_set": "truth",
+      "profile": "standard"
+    },
+    {
+      "name": "eclipses-canon.jsonl",
+      "sha256": "109ad7986e75130c1299519cab3b874cfadf9dbb9e5d55cb766df31394213fff",
+      "rows": 604,
+      "validation_set": "truth",
+      "profile": "standard"
+    },
+    {
+      "name": "events-horizons.jsonl",
+      "sha256": "013d296374f448f188b0b0b88b154099b51f066dd1c952cde13a5e4a9dc2a144",
+      "rows": 192,
+      "validation_set": "truth",
+      "profile": "standard"
+    },
+    {
+      "name": "m3-angles-horizons.jsonl",
+      "sha256": "830f72f92519f6bfb05abd0180a81205a82023c21e48e6727ea3c6cbab8a0c32",
+      "rows": 324,
+      "validation_set": "truth",
+      "profile": "standard"
+    },
+    {
+      "name": "m3-heliocentric-horizons.jsonl",
+      "sha256": "d105688d56eb513ae072c5552edc953a9a3837eefefabfe0461dbbf1199da9f9",
+      "rows": 18,
+      "validation_set": "truth",
+      "profile": "standard"
+    },
+    {
+      "name": "m3-sidereal-horizons.jsonl",
+      "sha256": "a8fd4438c8cd5a395a60e6e6f065a3e591cabf3f83f6aaf032c22888318f1460",
+      "rows": 324,
+      "validation_set": "truth",
+      "profile": "standard"
+    },
+    {
+      "name": "m3-sidereal-time-reference.jsonl",
+      "sha256": "980fd7b07104846500d4771f0969ab68394def09fd09d0cfedd0b05b621f6fee",
+      "rows": 256,
+      "validation_set": "reference_jpl",
+      "profile": "rates"
+    },
+    {
+      "name": "positions-horizons-full.jsonl",
+      "sha256": "a3088ee65dcd209f293f5825e8bc001767ea8b0e0fcc957b5e7f4e7617046a9f",
+      "rows": 380,
+      "validation_set": "truth",
+      "profile": "standard"
+    },
+    {
+      "name": "positions-horizons.jsonl",
+      "sha256": "a41adc2af0afe3a3473c3007c5ce1f9eead95c2399d5ad69ceccf25311f6f0af",
+      "rows": 285,
+      "validation_set": "truth",
+      "profile": "standard"
+    },
+    {
+      "name": "spk-testpo.jsonl",
+      "sha256": "4ddbb5709a26622f832217b285a6bba08f413eb01178319cc0688d5019b90134",
+      "rows": 412,
+      "validation_set": "truth",
+      "profile": "standard"
+    }
+  ],
+  "pr_kernel": {
+    "bytes": 4360192,
+    "sha256": "cbc88f8bd02763f39e776b8c51e961d2a70f4a597375adf8a67d7c300fb38c5d"
+  }
+}

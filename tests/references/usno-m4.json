@@ -1,0 +1,164 @@
+[
+  {
+    "city": "Singapore",
+    "date": "2025-03-20",
+    "latitude": 1.35,
+    "longitude": 103.82,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-03-20&coords=1.35%2C103.82&tz=0",
+    "sha256": "015becb15039588cd0828338031baa331d6b6bc558dd970db5c2becad45291e3",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      103.82, \n      1.35\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 22, \n        \"month\": 3, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"11:29\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Gibbous\", \n      \"day\": 20, \n      \"day_of_week\": \"Thursday\", \n      \"fracillum\": \"69%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Set\", \n          \"time\": \"03:12\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"15:43\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"21:53\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"05:12\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"11:15\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"11:36\"\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"22:48\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"23:09\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Singapore",
+    "date": "2025-06-21",
+    "latitude": 1.35,
+    "longitude": 103.82,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-06-21&coords=1.35%2C103.82&tz=0",
+    "sha256": "c4277fedd25c71f23587b7921c6eaca414bf574d9df7c10d95acf9643e656461",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      103.82, \n      1.35\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 18, \n        \"month\": 6, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"19:19\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Saturday\", \n      \"fracillum\": \"21%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 6, \n      \"moondata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"00:52\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"07:06\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"19:31\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"05:07\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"11:13\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"11:35\"\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"22:38\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"23:01\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Singapore",
+    "date": "2025-12-21",
+    "latitude": 1.35,
+    "longitude": 103.82,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-12-21&coords=1.35%2C103.82&tz=0",
+    "sha256": "0dcd2776468b169c6649525a2f32acf963ea99cb39f3b9ef6cfde0077fde142d",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      103.82, \n      1.35\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 20, \n        \"month\": 12, \n        \"phase\": \"New Moon\", \n        \"time\": \"01:43\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waxing Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"2%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 12, \n      \"moondata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"06:01\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"12:11\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"05:03\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"11:04\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"11:27\"\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"22:39\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"23:02\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Greenwich",
+    "date": "2025-03-20",
+    "latitude": 51.48,
+    "longitude": 0,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-03-20&coords=51.48%2C0&tz=0",
+    "sha256": "bd8aedb5aa27a18993f1ddf9226824679c28cb7059b62bcd32f5404414969937",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      0.0, \n      51.48\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 22, \n        \"month\": 3, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"11:29\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Gibbous\", \n      \"day\": 20, \n      \"day_of_week\": \"Thursday\", \n      \"fracillum\": \"69%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"00:31\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"04:12\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"07:46\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"05:29\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"06:02\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"12:07\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"18:13\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"18:47\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Greenwich",
+    "date": "2025-06-21",
+    "latitude": 51.48,
+    "longitude": 0,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-06-21&coords=51.48%2C0&tz=0",
+    "sha256": "c57765f65a7587a692bf6e2b82378bb88a83d8cb4f11235ac4150fa6d6798f1b",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      0.0, \n      51.48\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 18, \n        \"month\": 6, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"19:19\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Saturday\", \n      \"fracillum\": \"21%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 6, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"00:34\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"08:02\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"15:53\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"02:55\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"03:43\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"12:02\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"20:21\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"21:09\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Greenwich",
+    "date": "2025-12-21",
+    "latitude": 51.48,
+    "longitude": 0,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-12-21&coords=51.48%2C0&tz=0",
+    "sha256": "c41e23ad680bc85bb5281cfc532e15d085df3220ebce40f53fee9009ec39023d",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      0.0, \n      51.48\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 20, \n        \"month\": 12, \n        \"phase\": \"New Moon\", \n        \"time\": \"01:43\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waxing Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"2%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 12, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"09:43\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"13:12\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"16:45\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"07:23\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"08:03\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"11:58\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"15:53\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"16:33\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "New York",
+    "date": "2025-03-20",
+    "latitude": 40.71,
+    "longitude": -74.01,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-03-20&coords=40.71%2C-74.01&tz=0",
+    "sha256": "9ed88436ae122e16f271ca72390e7f07b516ddea13da9e9c146c9576284ba4e9",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -74.01, \n      40.71\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 22, \n        \"month\": 3, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"11:29\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Gibbous\", \n      \"day\": 20, \n      \"day_of_week\": \"Thursday\", \n      \"fracillum\": \"69%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"04:48\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"09:18\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"13:44\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"10:32\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"10:59\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"17:03\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"23:08\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"23:36\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "New York",
+    "date": "2025-06-21",
+    "latitude": 40.71,
+    "longitude": -74.01,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-06-21&coords=40.71%2C-74.01&tz=0",
+    "sha256": "7832828c88905fa961d9673f4be03267615fbb478d802dc610060a495168b6c9",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -74.01, \n      40.71\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 18, \n        \"month\": 6, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"19:19\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Saturday\", \n      \"fracillum\": \"21%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 6, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"06:00\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"13:09\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"20:33\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Set\", \n          \"time\": \"00:31\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"01:04\"\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"08:52\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"09:25\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"16:58\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "New York",
+    "date": "2025-12-21",
+    "latitude": 40.71,
+    "longitude": -74.01,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-12-21&coords=40.71%2C-74.01&tz=0",
+    "sha256": "7842c510da3ed26784c41a56f5030e9c4aac98ea19c8d5a6696a173f7d50b2cf",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -74.01, \n      40.71\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 20, \n        \"month\": 12, \n        \"phase\": \"New Moon\", \n        \"time\": \"01:43\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waxing Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"2%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 12, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"13:51\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"18:18\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"22:50\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"11:46\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"12:17\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"16:54\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"21:32\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"22:03\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Sydney",
+    "date": "2025-03-20",
+    "latitude": -33.87,
+    "longitude": 151.21,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-03-20&coords=-33.87%2C151.21&tz=0",
+    "sha256": "03fdaa0343c58fbd34289a23d61f156bb73b11ad78e086205f730737ed42c602",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      151.21, \n      -33.87\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 22, \n        \"month\": 3, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"11:29\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Gibbous\", \n      \"day\": 20, \n      \"day_of_week\": \"Thursday\", \n      \"fracillum\": \"69%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Set\", \n          \"time\": \"01:15\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"11:03\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"18:36\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"02:03\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"08:07\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"08:32\"\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"19:34\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"19:59\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Sydney",
+    "date": "2025-06-21",
+    "latitude": -33.87,
+    "longitude": 151.21,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-06-21&coords=-33.87%2C151.21&tz=0",
+    "sha256": "28395912842fbb56ad8f65f50f51191e3ffda93b4d0036b2588b91b7f7cea153",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      151.21, \n      -33.87\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 18, \n        \"month\": 6, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"19:19\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Saturday\", \n      \"fracillum\": \"21%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 6, \n      \"moondata\": [\n        {\n          \"phen\": \"Set\", \n          \"time\": \"03:06\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"17:08\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"22:29\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"01:57\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"06:54\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"07:22\"\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"20:32\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"21:00\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Sydney",
+    "date": "2025-12-21",
+    "latitude": -33.87,
+    "longitude": 151.21,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-12-21&coords=-33.87%2C151.21&tz=0",
+    "sha256": "00f9bcce3aefc479b5a3d46347b4f202ef3a4f9600c90272b00d3f56a07ee773",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      151.21, \n      -33.87\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 20, \n        \"month\": 12, \n        \"phase\": \"New Moon\", \n        \"time\": \"01:43\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waxing Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"2%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 12, \n      \"moondata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"02:45\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"10:20\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"20:06\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"01:53\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"09:06\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"09:35\"\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"18:12\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"18:41\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Tromso",
+    "date": "2025-03-20",
+    "latitude": 69.65,
+    "longitude": 18.96,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-03-20&coords=69.65%2C18.96&tz=0",
+    "sha256": "1ab289e98b065dfa1f1899ce1d703ebe4e4f0ec5e1056fc5897a81a800640c05",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      18.96, \n      69.65\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 22, \n        \"month\": 3, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"11:29\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Gibbous\", \n      \"day\": 20, \n      \"day_of_week\": \"Thursday\", \n      \"fracillum\": \"69%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Object continuously below the Horizon\", \n          \"time\": null\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"03:43\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"04:43\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"10:52\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"17:02\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"18:03\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Tromso",
+    "date": "2025-06-21",
+    "latitude": 69.65,
+    "longitude": 18.96,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-06-21&coords=69.65%2C18.96&tz=0",
+    "sha256": "ccadcb44ecf5439a37a342f13e6496df78bf55aca12227c8478b82e3d84af139",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      18.96, \n      69.65\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 18, \n        \"month\": 6, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"19:19\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Saturday\", \n      \"fracillum\": \"21%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 6, \n      \"moondata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"06:43\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"17:08\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"20:49\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Object continuously above the Horizon\", \n          \"time\": null\n        }, \n        {\n          \"phen\": \"Object continuously above the Twilight Limit\", \n          \"time\": null\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"10:46\"\n        }, \n        {\n          \"phen\": \"Lower Transit\", \n          \"time\": \"22:46\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Tromso",
+    "date": "2025-12-21",
+    "latitude": 69.65,
+    "longitude": 18.96,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-12-21&coords=69.65%2C18.96&tz=0",
+    "sha256": "d6db8924a413739532479515a80c800e7972f463e1d94cb5da6d1b668670bc5c",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      18.96, \n      69.65\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 20, \n        \"month\": 12, \n        \"phase\": \"New Moon\", \n        \"time\": \"01:43\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waxing Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"2%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 12, \n      \"moondata\": [\n        {\n          \"phen\": \"Object continuously below the Horizon\", \n          \"time\": null\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Object continuously below the Horizon\", \n          \"time\": null\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"08:31\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"12:53\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Ushuaia",
+    "date": "2025-03-20",
+    "latitude": -54.8,
+    "longitude": -68.3,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-03-20&coords=-54.8%2C-68.3&tz=0",
+    "sha256": "308b4e92eb0df3cc75628b53d88fbac96070e81173077164db3e49c0959093b9",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -68.3, \n      -54.8\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 22, \n        \"month\": 3, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"11:29\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Gibbous\", \n      \"day\": 20, \n      \"day_of_week\": \"Thursday\", \n      \"fracillum\": \"69%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"08:55\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"18:19\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"09:59\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"10:35\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"16:41\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"22:45\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"23:21\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Ushuaia",
+    "date": "2025-06-21",
+    "latitude": -54.8,
+    "longitude": -68.3,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-06-21&coords=-54.8%2C-68.3&tz=0",
+    "sha256": "b788c3b2b6a9d7a26192bb180719a1220af52e32a9f9b96d10493ce637581827",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -68.3, \n      -54.8\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 18, \n        \"month\": 6, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"19:19\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waning Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Saturday\", \n      \"fracillum\": \"21%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 6, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"08:12\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"12:46\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"17:04\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"12:14\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"12:59\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"16:35\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"20:11\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"20:57\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  },
+  {
+    "city": "Ushuaia",
+    "date": "2025-12-21",
+    "latitude": -54.8,
+    "longitude": -68.3,
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2025-12-21&coords=-54.8%2C-68.3&tz=0",
+    "sha256": "49991679dc9e099d66769f34492ba11a904f632be9cc99a397f770db639aa4ef",
+    "raw_response": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -68.3, \n      -54.8\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 20, \n        \"month\": 12, \n        \"phase\": \"New Moon\", \n        \"time\": \"01:43\", \n        \"year\": 2025\n      }, \n      \"curphase\": \"Waxing Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"2%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 12, \n      \"moondata\": [\n        {\n          \"phen\": \"Set\", \n          \"time\": \"02:30\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"08:32\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"17:55\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Set\", \n          \"time\": \"01:11\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"02:08\"\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"06:54\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"07:52\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"16:31\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2025\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+  }
+]

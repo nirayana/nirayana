@@ -1,0 +1,92 @@
+Nirayana first-party code: MIT. Copyright (c) 2026 The Nirayana authors.
+
+JPL DE440 citation: Park, R. S., Folkner, W. M., Williams, J. G., and Boggs,
+D. H. (2021), The JPL Planetary and Lunar Ephemerides DE440 and DE441,
+The Astronomical Journal 161:105. https://doi.org/10.3847/1538-3881/abd414
+JPL ephemeris data is downloaded from JPL at use time, not redistributed,
+apart from the small generated test subset under tests/data/.
+
+Vendored ERFA 2.0.1, commit 9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3:
+Swift vendors the matching ERFA release; Python uses the pinned pyerfa
+dependency. The routine inventory is in docs/PROVENANCE-ERFA-M2.md. The following BSD-3-Clause
+licence is reproduced verbatim from the official release.
+
+Copyright (C) 2013-2021, NumFOCUS Foundation.
+All rights reserved.
+
+This library is derived, with permission, from the International
+Astronomical Union's "Standards of Fundamental Astronomy" library,
+available from http://www.iausofa.org.
+
+The ERFA version is intended to retain identical
+functionality to the SOFA library, but made distinct through
+different function and file names, as set out in the SOFA license
+conditions. The SOFA original has a role as a reference standard
+for the IAU and IERS, and consequently redistribution is permitted only
+in its unaltered state. The ERFA version is not subject to this
+restriction and therefore can be included in distributions which do not
+support the concept of "read only" software.
+
+Although the intent is to replicate the SOFA API (other than replacement of
+prefix names) and results (with the exception of bugs; any that are
+discovered will be fixed), SOFA is not responsible for any errors found
+in this version of the library.
+
+If you wish to acknowledge the SOFA heritage, please acknowledge that
+you are using a library derived from SOFA, rather than SOFA itself.
+
+
+TERMS AND CONDITIONS
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1 Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2 Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3 Neither the name of the Standards Of Fundamental Astronomy Board, the
+   International Astronomical Union nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Numerical time data: historical coefficients are attributed under CC-BY-4.0;
+modern observations are official USNO/IERS public data. See docs/NOTICE-TIME.md
+for authors, source URLs, version, licence and transformation details.
+
+# Numerical time data attribution
+
+Historical Delta T spline coefficients: L. V. Morrison, F. R. Stephenson,
+C. Y. Hohenkerk and M. Zawilski, *Addendum 2020 to Measurement of the Earth's
+rotation: 720 BC to AD 2015*, Proceedings of the Royal Society A 477:20200776
+(2021), [DOI](https://doi.org/10.1098/rspa.2020.0776).
+
+Original numerical dataset [version 2](https://doi.org/10.6084/m9.figshare.13885863.v2),
+Table-S15.2020.txt, is licensed under
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The original table is preserved in `docs/data/deltat-spline-2020.txt`.
+Generated program literals omit table prose and row indices without changing
+any epoch bounds or polynomial coefficients.
+
+Modern monthly Delta T values are supplied by the U.S. Naval Observatory's
+IERS Rapid Service/Prediction Center. The
+[product page](https://maia.usno.navy.mil/products/deltaT) states distribution
+is approved for public release, unlimited. The pinned 2026-09-21 snapshot is
+preserved in `docs/data/deltat-observed.txt`.
+
+All original calendar, interpolation and time-conversion implementation is MIT.
