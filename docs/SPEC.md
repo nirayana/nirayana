@@ -522,7 +522,8 @@ fallback is permitted. To keep every existing key, the completed release
 gate explicitly selects full DE440 for main and pre-tag CI, while PR CI
 remains offline. Explicit DE440s runs fail with the 190-row coverage report.
 
-All 22 files and 7,786 rows run locally with an explicitly selected, hash-
+The public release withholds 12 comparison files pending redistribution clearance.
+All 10 public files and 2,807 rows run locally with an explicitly selected, hash-
 verified full DE440. Existing accepted model differences are visible profiles
 rather than rewritten input data: refracted M4 comparisons 10 s / 60″;
 heliocentric M2 pipeline regression bound 0.7″; supplied reference rates and

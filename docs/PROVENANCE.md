@@ -1,5 +1,7 @@
 # Provenance
 
+The historical validation counts include 12 comparison files outside the public release.
+
 ## Maintainer-supplied ayanamsa compatibility anchors
 
 The five anchors and their source, precision and validation limitations are

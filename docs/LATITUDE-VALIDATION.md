@@ -1,5 +1,7 @@
 # 1.1.1 unchanged external-key audit
 
+The historical counts include 12 comparison files outside the public release.
+
 7786 rows; 40616 measured fields; 0 enforced failures.
 0 changed errors; 0 changed split event times; 0 changed statuses/reasons.
 Maximum event-time movement: 0 s.

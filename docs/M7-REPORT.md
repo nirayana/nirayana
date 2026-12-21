@@ -1,5 +1,7 @@
 # M7 performance and adoption
 
+The historical counts include 12 comparison files outside the public release.
+
 **Paired sunrise + sunset for 365 days: 666.43 ms → 40.94 ms**, median of five
 release Swift runs on Apple M4 Max, single thread. The **50 ms target is met**
 for the documented ordinary-latitude batch. An earlier five-run optimized

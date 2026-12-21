@@ -1,5 +1,7 @@
 # 1.1.1 per-day high-latitude solar search
 
+The historical counts include 12 comparison files outside the public release.
+
 **Reykjavik: 674.48 → 102.73 ms; Tromsø: 626.41 → 269.78 ms** for paired
 solar rise/set across 365 days. The fixed 60° cutoff is removed. Reykjavik
 now uses the careful search on **30 days**, Tromsø on **152 days**, based on

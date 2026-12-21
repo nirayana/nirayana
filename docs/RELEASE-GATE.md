@@ -1,7 +1,7 @@
 # Release validation
 
 
-The public source candidate omits 12 external comparison vector files pending redistribution clearance. The numerical gate checks every file in the public manifest. Historical reports include the separate private suite and describe its broader coverage. The Python and Swift tests that require the private files are marked as skipped. The M2 and M4 parity scripts need the private files and are excluded from public CI.
+The public source candidate omits 12 comparison files pending redistribution clearance. The numerical gate checks every file in the public manifest. Historical reports include the separate private suite and describe its broader coverage. The Python and Swift tests that require the private files are marked as skipped. The M2 and M4 parity scripts need the private files and are excluded from public CI.
 
 From a checkout with `./python[test]` installed:
 
@@ -30,8 +30,7 @@ python tools/release_gate.py --kernel-name de440.bsp
 python tools/release_gate.py --kernel-name de440.bsp --kernel /path/to/de440.bsp
 ```
 
-[Recorded complete run](M6-VALIDATION.md): 22 files, 7,786 rows, zero omitted,
-zero enforced failures. A pre-release run is mandatory before creating or
+The public manifest contains 10 files and 2,807 rows. The historical [M6 run](M6-VALIDATION.md) includes the 12 comparison files withheld from this release. A pre-release run is mandatory before creating or
 pushing a version tag. A failure is never converted to success by coverage
 filtering. Future data outside the selected kernel must be reviewed and the
 kernel selection explicitly changed, with another pinned authoritative file.

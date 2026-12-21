@@ -1,5 +1,7 @@
 # M6 release readiness
 
+The historical counts include 12 comparison files outside the public release.
+
 M6 preserves every external key. Release CI explicitly selects pinned full
 DE440 because 190 older JPL position rows at 1800/2200 exceed DE440s. The
 supplied reference team's files do fit DE440s; the extra requirement comes

@@ -43,7 +43,7 @@ adds city comparisons and the 55–70° latitude series, with per-day careful se
 
 Counts distinguish vector rows, contained events and measured fields; they
 are not additive independent epochs. The [release gate](docs/RELEASE-GATE.md)
-executes all **22 files / 7,786 rows**, displaying enforced and informational
+executes all **10 files / 2,807 rows**, displaying enforced and informational
 comparisons separately. Benchmarks, mathematical invariants and Swift/Python
 parity support correctness but are not independent accuracy authorities.
 
@@ -70,17 +70,19 @@ Swift 6, iOS 18 or macOS 14; Linux is tested in CI. The SwiftPM manifest is at
 the repository root. For the published release, install by version:
 
 ```swift
-.package(url: "https://github.com/nirayana/nirayana.git", from: "1.1.0")
+.package(url: "https://github.com/nirayana/nirayana.git", from: "1.1.2")
 ```
 
 Add the `Nirayana` library product to your target. Python requires 3.10 or newer:
 
 ```sh
-pip install 'git+https://github.com/nirayana/nirayana.git@1.1.0#subdirectory=python'
+pip install 'git+https://github.com/nirayana/nirayana.git@1.1.2#subdirectory=python'
 ```
 
 Python uses NumPy and pyerfa 2.0.1.5 (ERFA 2.0.1). Swift vendors the matching
 ERFA routines and headers under their BSD-3-Clause licence.
+
+TypeScript: coming soon (1.2.0)
 
 ## Fetch data and use the foundation
 
@@ -308,7 +310,7 @@ python3 tools/check_clean.py
 ```
 
 
-The public source candidate omits 12 external comparison vector files pending redistribution clearance. The numerical gate checks every file in the public manifest. Historical reports include the separate private suite and describe its broader coverage. The Python and Swift tests that require the private files are marked as skipped. The M2 and M4 parity scripts need the private files and are excluded from public CI.
+The public source candidate omits 12 comparison files pending redistribution clearance. The numerical gate checks every file in the public manifest. Historical reports include the separate private suite and describe its broader coverage. The Python and Swift tests that require the private files are marked as skipped. The M2 and M4 parity scripts need the private files and are excluded from public CI.
 
 PR CI uses only the committed test subset; release validation verifies the selected
 large-kernel hash and cannot pass with omitted rows. To run full-range tests, fetch DE440,

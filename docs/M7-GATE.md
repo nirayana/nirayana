@@ -1,5 +1,7 @@
 # Release gate
 
+The historical counts include 12 comparison files outside the public release.
+
 Inventory: 22 pinned files, 7786 rows. No files excluded.
 
 Comparison profiles are recorded in the manifest and docs/RELEASE-GATE.md; informational differences are not accuracy passes. Raw files and expected values are unchanged.
