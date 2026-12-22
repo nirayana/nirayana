@@ -1,6 +1,23 @@
 # Nirayana
 
-Planetary positions from JPL DE440 for astrology, in Swift and Python. MIT.
+**Build with the sky.** An MIT-licensed sidereal ephemeris for Swift and Python, using NASA JPL DE440 for planetary positions.
+
+[![Try the demos](docs/showcase/demos.svg)](https://nirayana.org/#built-with)
+[![Quickstart](docs/showcase/quickstart.svg)](#install)
+[![Validation](docs/showcase/validation.svg)](docs/RELEASE-GATE.md)
+
+[Read the v1.1.2 release notes](docs/releases/1.1.2.md).
+
+## Built with Nirayana
+
+| Astral Journey | Your Sky |
+| --- | --- |
+| [![Astral Journey sidereal chart](docs/showcase/astral-journey.webp)](https://astral.sidc.ai/) | [![Your Sky interactive wheel](docs/showcase/your-sky.webp)](https://sky.sidc.ai/) |
+| Read a sidereal birth chart, explore planetary aspects, and follow dasha periods. | Recreate the sky at a moment that matters and share it. |
+
+What would you build? Try an anniversary sky postcard, opt-in chart prompts for a dating app, or a private mood journal alongside lunar phases.
+
+## What the library does
 
 Swift and Python provide
 planetary positions, explicit ayanamsa anchors, calendars and time scales,
