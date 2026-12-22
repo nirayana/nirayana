@@ -237,7 +237,10 @@ def eclipses(ephemeris, start, end, *, body=None, options=None, delta_t=None):
     results=[]
     a=low; fa=geometry.phase(a)[0]
     while a < high:
-        b=min((math.floor(a/step)+1)*step,high)
+        index=math.floor(a/step); b=(index+1)*step
+        # A multiple of the step can divide to just below its index; skip on, or the scan never advances.
+        if b <= a: b=(index+2)*step
+        b=min(b,high)
         fb=geometry.phase(b)[0]
         if fa*fb < 0 or fa == 0:
             center=root(lambda t: geometry.phase(t)[0],a,b,60.0)

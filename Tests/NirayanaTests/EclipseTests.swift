@@ -102,6 +102,28 @@ private func compareEclipseCanon(_ ephemeris: Ephemeris, _ start: Instant, _ end
     #expect(first.map(\.body) == second.map(\.body))
     for (a,b) in zip(first,second) { #expect(abs(a.time.tt.value-b.time.tt.value)*86400 <= 0.011) }
 }
+private final class EclipseScanResult: @unchecked Sendable { var value: Result<[Eclipse],any Error>? }
+@Test func eclipseStepWhoseMultiplesRoundDownStillAdvances() throws {
+    let eph = try eclipseKernel(), model = try ConstantDeltaT(0)
+    let start = try Instant(ut: 2449958.4969290737,deltaT: model), end = try Instant(ut: 2450040.118416883,deltaT: model)
+    let expected = try eph.eclipses(from: start,through: end,deltaT: model)
+    #expect(expected.filter { $0.body == .solar }.count == 1)
+    // Some k*step/step rounds to just below k here. A stalled scan ignores cancellation, so
+    // it runs on its own thread and the test stops waiting for it at the time limit.
+    let result = EclipseScanResult(), finished = DispatchSemaphore(value: 0)
+    Thread.detachNewThread {
+        result.value = Result { try eph.eclipses(from: start,through: end,options: EclipseOptions(scanStepDays: 0.8023039779527091),deltaT: model) }
+        finished.signal()
+    }
+    guard finished.wait(timeout: .now()+60) == .success else {
+        Issue.record("eclipse scan did not finish within 60 seconds")
+        return
+    }
+    let values = try #require(result.value).get()
+    #expect(values.map(\.body) == expected.map(\.body))
+    #expect(values.map(\.kind) == expected.map(\.kind))
+    for (a,b) in zip(values,expected) { #expect(abs(a.time.tt.value-b.time.tt.value)*86400 <= 0.011) }
+}
 @Test func instantPreservesSplitTT() throws {
     let date = try JulianDate(dayNumber: 2451545,hour: 12.123456789)
     #expect(try Instant(tt: date,deltaT: ConstantDeltaT(64.25)).tt == date)

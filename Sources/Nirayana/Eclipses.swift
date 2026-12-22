@@ -230,7 +230,9 @@ extension Ephemeris {
         var results: [Eclipse] = []
         var a = low, fa = try geometry.phase(low).0
         while a < high {
-            let b = min((floor(a/step)+1)*step,high)
+            let index = floor(a/step), next = (index+1)*step
+            // A multiple of the step can divide to just below its index; skip on, or the scan never advances.
+            let b = min(next > a ? next : (index+2)*step,high)
             let fb = try geometry.phase(b).0
             if fa*fb < 0 || fa == 0 {
                 let center = try eclipseRoot({ try geometry.phase($0).0 },a,b,60.0)

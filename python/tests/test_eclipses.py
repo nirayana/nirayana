@@ -5,6 +5,7 @@ import json
 import math
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 import pytest
@@ -84,6 +85,27 @@ def test_search_step_does_not_skip(eph,options,ci_events):
     expected=[v for v in ci_events if v.time.tt.to_calendar().year==2000]
     assert [(v.body,v.kind) for v in values]==[(v.body,v.kind) for v in expected]
     assert all(abs(a.time.tt.value-b.time.tt.value)*86400 <= .011 for a,b in zip(values,expected))
+
+
+def test_step_whose_multiples_round_down_still_advances(eph):
+    # Some k*step/step rounds to just below k here. A separate process lets a stalled scan be killed.
+    start,end,step=2449958.4969290737,2450040.118416883,0.8023039779527091
+    script=f"""
+from nirayana import ConstantDeltaT, EclipseOptions, Ephemeris, Instant
+model=ConstantDeltaT(0)
+events=Ephemeris({str(ROOT/'tests/data/de440-test.bsp')!r}).eclipses(
+    Instant({start!r},model),Instant({end!r},model),options=EclipseOptions(scan_step_days={step!r}),delta_t=model)
+for v in events: print(v.body,v.kind,repr(v.time.tt.value))
+"""
+    try: result=subprocess.run([sys.executable,'-c',script],capture_output=True,text=True,timeout=60)
+    except subprocess.TimeoutExpired: pytest.fail('eclipse scan did not finish within 60 seconds')
+    assert result.returncode==0,result.stderr
+    values=[line.split() for line in result.stdout.splitlines()]
+    model=ConstantDeltaT(0)
+    expected=eph.eclipses(Instant(start,model),Instant(end,model),delta_t=model)
+    assert [v.body for v in expected].count('solar')==1
+    assert [(body,kind) for body,kind,_ in values]==[(v.body,v.kind) for v in expected]
+    assert all(abs(float(tt)-v.time.tt.value)*86400 <= .011 for (_,_,tt),v in zip(values,expected))
 
 
 def test_chauvenet_extra_penumbral_2016(eph):

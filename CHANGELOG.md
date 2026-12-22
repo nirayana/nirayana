@@ -4,6 +4,7 @@
 
 - First public source release from the reviewed snapshot.
 - Includes the public validation set. External comparison files pending redistribution clearance are excluded.
+- Fixes an endless loop in Swift and Python eclipse searches for some fractional `scan_step_days` / `scanStepDays` values. Results for the default two-day step are unchanged.
 
 ## 1.1.1 — prepared, not published
 
