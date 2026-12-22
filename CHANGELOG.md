@@ -4,6 +4,7 @@
 
 - First public source release from the reviewed snapshot.
 - Includes the public validation set. External comparison files pending redistribution clearance are excluded.
+- Corrects default future ΔT, which rose 1.3 s per year from the last observation (2026-04-01) although the observed value is nearly flat. The new default, `match_value_and_rate` / `matchValueAndRate`, continues the observed rate and returns slowly to the published parabola. This lowers default ΔT by about 1 s at the start of 2027 and 4.6 s in 2030, so UT1-based results after the last observation change. Pass `match_endpoint` / `matchEndpoint` for the previous values.
 - Fixes an endless loop in Swift and Python eclipse searches for some fractional `scan_step_days` / `scanStepDays` values. Results for the default two-day step are unchanged.
 
 ## 1.1.1 — prepared, not published

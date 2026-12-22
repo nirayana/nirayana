@@ -149,7 +149,9 @@ A scalar binary64 Julian day cannot retain every decimal hour exactly. The
 split `JulianDate` representation does; its scalar `value` rounds. No leap
 seconds are applied. The default delta T combines the Addendum 2020 historical
 spline, a pinned USNO/IERS observed table and a documented parabolic
-extrapolation. Endpoint matching is an explicit project convention. Use
+extrapolation. The default join continues the last observed value and 12-month
+rate and returns slowly to the parabola; it is a project convention, not a
+published result. Use
 `ConstantDeltaT` or your own immutable `DeltaTModel` when a different convention
 is required. See [the full time specification](docs/TIME.md).
 

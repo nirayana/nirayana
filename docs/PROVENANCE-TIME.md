@@ -52,8 +52,12 @@ immutable numeric literals in `Sources/Nirayana/DeltaTData.swift` and
 
 Future and ancient extrapolation: the 2016 publication's equation (4.1),
 `-320 + 32.5*((year-1825)/100)^2`. This is an explicitly chosen extension of
-its published long-term parabolic fit. The optional/default endpoint offset is
-an implementation convention and is not a coefficient from the publication.
+its published long-term parabolic fit. The joins are Nirayana conventions, not
+published coefficients: the constant endpoint offset (`match_endpoint`, and
+`match_value_and_rate` before −720), and the default future return to the
+parabola with its 20- and 1000-year time constants. The latter was derived here
+from value and rate continuity, and its constants were chosen with
+`tools/backtest_delta_t.py` from the two tables above.
 
 ## Original 2016 table retained for the source-edition audit
 

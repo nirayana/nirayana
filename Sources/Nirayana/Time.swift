@@ -24,6 +24,7 @@ public struct ConstantDeltaT: DeltaTModel, Sendable {
 }
 
 public enum ExtrapolationJoin: String, Sendable, Codable {
+    case matchValueAndRate = "match_value_and_rate"
     case matchEndpoint = "match_endpoint"
     case publishedUnshifted = "published_unshifted"
 }
@@ -40,13 +41,24 @@ private func deltaTParabola(_ year: Double) -> Double {
     return -320.0 + (32.5 * centuries) * centuries
 }
 
+private func deltaTParabolaRate(_ year: Double) -> Double {
+    return (2.0 * 32.5) * (year - 1825.0) / 10000.0
+}
+
+/// Gap to the parabola after `elapsed` years; matches value and rate at zero, then closes.
+/// The unusual part of the rate fades over 20 years and the rest over 1000; see docs/TIME.md.
+func deltaTRemainingGap(_ gap: Double, _ gapRate: Double, _ elapsed: Double) -> Double {
+    let fading = (gapRate + gap / 1000.0) / (1.0 / 1000.0 - 1.0 / 20.0)
+    return (gap - fading) * exp(-elapsed / 1000.0) + fading * exp(-elapsed / 20.0)
+}
+
 /// Historical cubic spline, observed monthly table and long-term parabola.
-/// The default endpoint offset is a project convention; see docs/TIME.md.
+/// The future value-and-rate join and the endpoint offsets are project conventions; see docs/TIME.md.
 public struct DefaultDeltaT: DeltaTModel, Sendable {
     public let extrapolationJoin: ExtrapolationJoin
     public let observationStart: JulianDate
 
-    public init(extrapolationJoin: ExtrapolationJoin = .matchEndpoint,
+    public init(extrapolationJoin: ExtrapolationJoin = .matchValueAndRate,
                 observationStart: JulianDate? = nil) throws {
         let first = try JulianDate(dayNumber: DeltaTData.observed[0].0)
         let start = observationStart ?? first
@@ -73,7 +85,7 @@ public struct DefaultDeltaT: DeltaTModel, Sendable {
         switch try regime(atUT: ut) {
         case .ancientExtrapolation:
             var value = deltaTParabola(year)
-            if extrapolationJoin == .matchEndpoint {
+            if extrapolationJoin != .publishedUnshifted {
                 value = value + (DeltaTData.spline[0][2] - deltaTParabola(DeltaTData.spline[0][0]))
             }
             return value
@@ -106,6 +118,15 @@ public struct DefaultDeltaT: DeltaTModel, Sendable {
                 let (lastDay, lastValue) = DeltaTData.observed[DeltaTData.observed.count - 1]
                 let lastYear = try JulianDate(dayNumber: lastDay).decimalYear()
                 value = value + (lastValue - deltaTParabola(lastYear))
+            } else if extrapolationJoin == .matchValueAndRate {
+                let (lastDay, lastValue) = DeltaTData.observed[DeltaTData.observed.count - 1]
+                let (priorDay, priorValue) = DeltaTData.observed[DeltaTData.observed.count - 13]
+                let lastYear = try JulianDate(dayNumber: lastDay).decimalYear()
+                let priorYear = try JulianDate(dayNumber: priorDay).decimalYear()
+                let rate = (lastValue - priorValue) / (lastYear - priorYear)
+                let gap = lastValue - deltaTParabola(lastYear)
+                let gapRate = rate - deltaTParabolaRate(lastYear)
+                value = value + deltaTRemainingGap(gap, gapRate, year - lastYear)
             }
             return value
         }

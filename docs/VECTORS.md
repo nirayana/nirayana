@@ -54,8 +54,9 @@ For `delta_t`, `time`, `position`, `ayanamsa`, `sidereal_time` and `angles`, `co
 
 - `{"kind":"constant","seconds":69.0}`: construct `ConstantDeltaT(69.0)`.
 - `{"kind":"default"}` or `"default"`: the pinned published default model.
-  Optional object fields are `extrapolation_join` (`match_endpoint` or
-  `published_unshifted`) and `observation_start` (scalar or split Julian day).
+  Optional object fields are `extrapolation_join` (`match_value_and_rate`,
+  `match_endpoint`, or `published_unshifted`) and `observation_start` (scalar or
+  split Julian day).
 
 Omission uses the default model. The legacy `conventions.model` field accepts
 these same forms for delta T and time. For time, `input.delta_t_seconds` is

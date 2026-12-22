@@ -48,7 +48,9 @@ Three earlier disagreements were resolved on the reference side:
 
 The historical/future ΔT diagnostic file is intentionally not an accuracy
 oracle for the selected published model. Near-term agreement was reported
-within 0.21 s over 1850–2026, with about 4.8 s at 2030, 90 s at 2100 and
-232 s at 2200; older epochs also depend on table edition and tidal setting.
+within 0.21 s over 1850–2026; the earlier `match_endpoint` join differed by
+about 4.8 s at 2030, 90 s at 2100 and 232 s at 2200, and older epochs also
+depend on table edition and tidal setting. The default future join is now
+`match_value_and_rate` (see [TIME.md](TIME.md)).
 The release report evaluates every such row and displays its actual residual.
 Explicit `ConstantDeltaT` in position keys isolates ephemeris comparisons.

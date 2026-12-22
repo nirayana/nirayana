@@ -32,6 +32,7 @@ class ConstantDeltaT:
 
 
 class ExtrapolationJoin(str, Enum):
+    MATCH_VALUE_AND_RATE = "match_value_and_rate"
     MATCH_ENDPOINT = "match_endpoint"
     PUBLISHED_UNSHIFTED = "published_unshifted"
 
@@ -48,21 +49,37 @@ def _parabola(year: float) -> float:
     return -320.0 + (32.5 * centuries) * centuries
 
 
+def _parabola_rate(year: float) -> float:
+    return (2.0 * 32.5) * (year - 1825.0) / 10000.0
+
+
+def _remaining_gap(gap: float, gap_rate: float, elapsed: float) -> float:
+    """Gap to the parabola after `elapsed` years; matches value and rate at zero, then closes.
+
+    The unusual part of the rate fades over 20 years and the rest over 1000; see docs/TIME.md.
+    """
+    fading = (gap_rate + gap / 1000.0) / (1.0 / 1000.0 - 1.0 / 20.0)
+    return (gap - fading) * math.exp(-elapsed / 1000.0) + fading * math.exp(-elapsed / 20.0)
+
+
 @dataclass(frozen=True)
 class DefaultDeltaT:
     """Addendum 2020 spline, USNO observations, 2016 parabolic extrapolation.
 
-    The default endpoint offset is a project convention; see docs/TIME.md.
+    The future value-and-rate join and the endpoint offsets are project
+    conventions; see docs/TIME.md.
     Observed input is a fixed snapshot, not a service that updates at runtime.
     """
-    extrapolation_join: ExtrapolationJoin = ExtrapolationJoin.MATCH_ENDPOINT
+    extrapolation_join: ExtrapolationJoin = ExtrapolationJoin.MATCH_VALUE_AND_RATE
     observation_start: JulianDate | None = None
 
     def __post_init__(self) -> None:
         try:
             object.__setattr__(self, "extrapolation_join", ExtrapolationJoin(self.extrapolation_join))
         except (ValueError, TypeError) as exc:
-            raise TimeError("extrapolation join must be match_endpoint or published_unshifted") from exc
+            raise TimeError(
+                "extrapolation join must be match_value_and_rate, match_endpoint, or published_unshifted"
+            ) from exc
         first = JulianDate(OBSERVED[0][0])
         start = first if self.observation_start is None else self.observation_start
         end = CalendarDate(2019, 1, 1).to_julian_date()
@@ -86,7 +103,7 @@ class DefaultDeltaT:
         regime = self.regime(ut)
         if regime == DeltaTRegime.ANCIENT_EXTRAPOLATION:
             value = _parabola(year)
-            if self.extrapolation_join == ExtrapolationJoin.MATCH_ENDPOINT:
+            if self.extrapolation_join != ExtrapolationJoin.PUBLISHED_UNSHIFTED:
                 value = value + (SPLINE[0][2] - _parabola(SPLINE[0][0]))
             return value
         if regime == DeltaTRegime.HISTORICAL_SPLINE:
@@ -120,6 +137,15 @@ class DefaultDeltaT:
             last_day, last_value = OBSERVED[-1]
             last_year = JulianDate(last_day).decimal_year()
             value = value + (last_value - _parabola(last_year))
+        elif self.extrapolation_join == ExtrapolationJoin.MATCH_VALUE_AND_RATE:
+            last_day, last_value = OBSERVED[-1]
+            prior_day, prior_value = OBSERVED[-13]
+            last_year = JulianDate(last_day).decimal_year()
+            prior_year = JulianDate(prior_day).decimal_year()
+            rate = (last_value - prior_value) / (last_year - prior_year)
+            gap = last_value - _parabola(last_year)
+            gap_rate = rate - _parabola_rate(last_year)
+            value = value + _remaining_gap(gap, gap_rate, year - last_year)
         return value
 
 
