@@ -281,6 +281,35 @@ rising point. Exact ±90° returns a typed pole error. At high latitudes MC can
 share Ascendant's sign; whole-sign cusps still follow Ascendant's sign exactly.
 See [geometry and conventions](docs/ANGLES.md).
 
+## Command line
+
+`nirayana` runs the Swift library from a terminal, on macOS 14 or Linux. It is
+new and not in a published release yet, so build it from a source checkout:
+
+```sh
+swift build -c release --product nirayana
+.build/release/nirayana --help
+```
+
+```sh
+nirayana fetch-data                 # DE440s, 33 MB from JPL; --full for DE440
+nirayana positions --date 2026-12-25 --ayanamsa lahiri
+nirayana angles --lat 27.15 --lon 78
+nirayana rise sun --lat 27.15 --lon 78 --date 2026-12-25 --utc-offset +05:30
+nirayana set moon --lat 27.15 --lon 78
+nirayana eclipses 2027
+```
+
+Add `--json` for scripts. Errors go to standard error with exit code 1 for a
+failure, 2 for bad arguments, 3 when planetary data is missing and 4 for a date
+outside the data file. `angles` needs no data. Nothing is downloaded unless you
+run `fetch-data`, which checks the size and SHA-256 and shares its cache with
+`tools/fetch_de440.py`; `--kernel PATH` uses a file you already have.
+
+Clock times minus `--utc-offset` are read as UT1. UTC differs from UT1 by less
+than 0.9 s, and the tool applies no correction. Named ayanamsas, including
+`lahiri`, are the fitted `reference_j2000` anchors, not published definitions.
+
 ## App data subsets
 
 For an app bundle, retain only a date interval and explicitly selected NAIF
