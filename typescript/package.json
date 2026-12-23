@@ -1,9 +1,25 @@
 {
   "name": "nirayana",
-  "version": "1.2.0-dev.0",
-  "private": true,
-  "description": "Clean-room sidereal ephemeris from JPL DE440, in pure TypeScript",
+  "version": "1.2.0",
+  "description": "Sidereal ephemeris in pure TypeScript on NASA JPL DE440: positions, rise and set, eclipses, calendars and chart angles",
+  "keywords": [
+    "ephemeris",
+    "astronomy",
+    "sidereal",
+    "de440",
+    "jpl",
+    "eclipse",
+    "ayanamsa",
+    "panchang"
+  ],
   "license": "MIT AND BSD-3-Clause AND CC-BY-4.0",
+  "homepage": "https://nirayana.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirayana/nirayana.git",
+    "directory": "typescript"
+  },
+  "bugs": "https://github.com/nirayana/nirayana/issues",
   "type": "module",
   "sideEffects": false,
   "engines": {
@@ -27,7 +43,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "typecheck": "npm run build && tsc -p tsconfig.test.json",
-    "test": "npm run typecheck && node --experimental-vm-modules --no-warnings --test \"test/*.test.ts\""
+    "test": "npm run typecheck && node --experimental-vm-modules --no-warnings --test \"test/*.test.ts\"",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

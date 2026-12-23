@@ -5,13 +5,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nirayana"
-version = "1.1.2"
-description = "Planetary positions from JPL DE440 for astrology, in Swift and Python. MIT."
+version = "1.2.0"
+description = "Sidereal ephemeris for Python on NASA JPL DE440: positions, rise and set, eclipses, calendars and chart angles."
+keywords = ["ephemeris", "astronomy", "sidereal", "DE440", "JPL", "eclipse", "ayanamsa", "panchang"]
 requires-python = ">=3.10"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "NOTICE"]
 readme = "README.md"
 dependencies = ["numpy>=1.24", "pyerfa==2.0.1.5"]
+
+[project.urls]
+Homepage = "https://nirayana.org"
+Repository = "https://github.com/nirayana/nirayana"
+Changelog = "https://github.com/nirayana/nirayana/blob/main/CHANGELOG.md"
+Issues = "https://github.com/nirayana/nirayana/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]

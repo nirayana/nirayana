@@ -1,12 +1,12 @@
 # Nirayana
 
-**Build with the sky.** An MIT-licensed sidereal ephemeris for Swift and Python, using NASA JPL DE440 for planetary positions.
+**Build with the sky.** An MIT-licensed sidereal ephemeris for Swift, Python and TypeScript, using NASA JPL DE440 for planetary positions.
 
 [![Try the demos](docs/showcase/demos.svg)](https://nirayana.org/#built-with)
 [![Quickstart](docs/showcase/quickstart.svg)](#install)
 [![Validation](docs/showcase/validation.svg)](docs/RELEASE-GATE.md)
 
-[Read the v1.1.2 release notes](docs/releases/1.1.2.md).
+[Read the v1.2.0 release notes](docs/releases/1.2.0.md).
 
 ## Built with Nirayana
 
@@ -87,19 +87,29 @@ Swift 6, iOS 18 or macOS 14; Linux is tested in CI. The SwiftPM manifest is at
 the repository root. For the published release, install by version:
 
 ```swift
-.package(url: "https://github.com/nirayana/nirayana.git", from: "1.1.2")
+.package(url: "https://github.com/nirayana/nirayana.git", from: "1.2.0")
 ```
 
 Add the `Nirayana` library product to your target. Python requires 3.10 or newer:
 
 ```sh
-pip install 'git+https://github.com/nirayana/nirayana.git@1.1.2#subdirectory=python'
+pip install nirayana
 ```
 
 Python uses NumPy and pyerfa 2.0.1.5 (ERFA 2.0.1). Swift vendors the matching
 ERFA routines and headers under their BSD-3-Clause licence.
 
-TypeScript: coming soon (1.2.0)
+TypeScript runs in browsers and in Node 22.18 or newer, with no dependencies:
+
+```sh
+npm install nirayana
+```
+
+The command-line tool installs with Homebrew:
+
+```sh
+brew install nirayana/tap/nirayana
+```
 
 ## Fetch data and use the foundation
 
@@ -283,8 +293,8 @@ See [geometry and conventions](docs/ANGLES.md).
 
 ## Command line
 
-`nirayana` runs the Swift library from a terminal, on macOS 14 or Linux. It is
-new and not in a published release yet, so build it from a source checkout:
+`nirayana` runs the Swift library from a terminal, on macOS 14 or Linux. Install
+it with Homebrew, or build it from a source checkout:
 
 ```sh
 swift build -c release --product nirayana
@@ -330,8 +340,8 @@ full DE440 and the subset, plus verified iOS build details.
 
 ## TypeScript
 
-`typescript/` holds an unpublished pure TypeScript port with the same defaults and
-no runtime dependencies. The core takes the kernel as bytes and runs in browsers;
+`typescript/` holds a pure TypeScript port with the same defaults and no runtime
+dependencies. The core takes the kernel as bytes and runs in browsers;
 `nirayana/node` adds file loading. See [usage, checks and parity](docs/TYPESCRIPT.md).
 
 ```ts
@@ -344,7 +354,7 @@ const moon = eph.position('moon', Instant.fromCalendar(2026, 3, 21));
 
 ## Validation and development
 
-Both languages run the same JPL testpo.440 vector keys. Recorded JPL Horizons
+All three languages run the same JPL testpo.440 vector keys. Recorded JPL Horizons
 queries provide 665 apparent position rows in five frame configurations,
 plus geometric spot checks, with the DE441 versus DE440 difference disclosed. Reports contain counts, maximum and 99th-percentile
 errors and failures. See [the M2 report](docs/M2-REPORT.md) and [M1 report](docs/M1-REPORT.md),

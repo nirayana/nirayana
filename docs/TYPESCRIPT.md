@@ -1,16 +1,10 @@
 # TypeScript package
 
 `typescript/` is a pure TypeScript port of the Swift and Python library. It has no
-runtime dependencies and uses no WebAssembly. It is marked private and is not published.
-Node 22.18 or newer runs the tests.
+runtime dependencies and uses no WebAssembly. Install it
+with `npm install nirayana`. Node 22.18 or newer runs it and the tests.
 
 ## Use
-
-```sh
-cd typescript
-npm ci
-npm test
-```
 
 The core takes the kernel as an `ArrayBuffer` or `Uint8Array` and copies it.
 It uses ECMAScript globals only, so it runs in browsers:
@@ -84,6 +78,12 @@ tests compare every table with the C source.
 | `siderealTime.ts` | anp.c, era00.c, gmst06.c, gst06.c, bpn2xy.c, eors.c and s06.c |
 
 ## Checks
+
+```sh
+cd typescript
+npm ci
+npm test
+```
 
 - `test/vectors.test.ts` runs every file in `tests/vectors/` with the tolerances
   and profiles of [RELEASE-GATE.md](RELEASE-GATE.md), and prints passed, failed

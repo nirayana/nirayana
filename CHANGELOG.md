@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Adds a pure TypeScript package in `typescript/`, for Node and browsers, with the same defaults and no runtime dependencies. See docs/TYPESCRIPT.md.
+- Adds the `nirayana` command-line tool: positions, angles, rise and set, eclipses and a verified JPL data download. It only calls the existing Swift API.
+- The Swift and Python libraries compute exactly what 1.1.2 computes.
+
 ## 1.1.2
 
 - First public source release from the reviewed snapshot.

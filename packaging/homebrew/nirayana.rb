@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
-# DRAFT. Tag 1.2.0 does not exist yet and the checksum is a placeholder.
-# Once 1.2.0 is tagged, replace the checksum with that archive's SHA-256.
+# Template for nirayana/homebrew-tap. An archive cannot contain its own checksum,
+# so replace the placeholder there with the SHA-256 of the 1.2.0 archive.
 class Nirayana < Formula
   desc "Planetary positions, chart angles, rise and set times, and eclipses"
   homepage "https://github.com/nirayana/nirayana"

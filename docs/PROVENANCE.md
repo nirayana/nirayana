@@ -577,3 +577,16 @@ documents named below; the port adds no numerical convention of its own.
 | `src/events.ts` | `python/nirayana/events.py`, RISE-SET.md. |
 | `src/eclipses.ts` | `python/nirayana/eclipses.py`, SPEC.md M5 and its cited NASA pages. |
 | `test/*.ts`, `bench/typescript_parity.py` | Original. Accuracy keys come only from the pinned `tests/vectors/` files. Comparisons with Python and with pinned pyerfa 2.0.1.5 are parity evidence, never accuracy keys. |
+
+## Command-line tool sources recorded before implementation
+
+`Sources/NirayanaCLI/` and `Tests/NirayanaCLITests/` are original MIT code. The
+tool parses arguments, calls the public `Nirayana` API and formats results; it
+adds no astronomical equation, coefficient or expected value.
+
+| Source | Origin and purpose |
+| --- | --- |
+| `Arguments.swift`, `Commands.swift`, `Output.swift`, `NirayanaCommand.swift` | Original parsing, formatting and exit codes over the public library API. The statement that UTC and UT1 differ by less than 0.9 s follows IERS Conventions (2010). |
+| `KernelStore.swift` | JPL URL, exact sizes, SHA-256 pins and cache path are copied from this repository's `tools/fetch_de440.py`; a test compares the two. Hashing uses the platform's CryptoKit, or the system `sha256sum` where CryptoKit is absent. No new package dependency. |
+| `Tests/NirayanaCLITests/` | Original tests. Numbers are compared with direct library calls on the committed test subset, so they check the tool's wiring and are not accuracy evidence. |
+| `packaging/homebrew/nirayana.rb` | Original draft formula following Homebrew's published formula documentation. |
