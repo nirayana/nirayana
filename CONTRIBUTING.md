@@ -34,11 +34,13 @@ Do not add another remote, fetch another repository or use submodules. ERFA
 may be obtained from its pinned official release and vendored as plain files.
 No file may exceed 5,000,000 bytes in the working source tree; keep build
 products and full ephemerides in an external temporary directory or cache.
+The git-ignored `typescript/node_modules/` and `typescript/dist/`, which npm and
+the TypeScript build create in place, are exempt from both rules.
 Only one small, generated test SPK may be tracked under tests/data/.
 
 ## Development and review
 
-Use Swift 6 and Python 3.10 or newer. Run:
+Use Swift 6, Python 3.10 or newer and, for the TypeScript port, Node 22.18 or newer. Run:
 
 ```sh
 python3 -m venv /tmp/nirayana-env
@@ -46,6 +48,7 @@ python3 -m venv /tmp/nirayana-env
 /tmp/nirayana-env/bin/python -m pytest python/tests
 swift test --scratch-path /tmp/nirayana-build
 python3 tools/check_clean.py
+(cd typescript && npm ci && npm test)
 ```
 
 Use small Conventional Commits. Outside contributors must sign off each commit

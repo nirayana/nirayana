@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -23,7 +24,7 @@ def violations(root: Path) -> list[str]:
     )
     paths = sorted(set(result.stdout.decode().split("\0")) - {""})
     issues: list[str] = []
-    source_suffixes = {".py", ".swift", ".c", ".h", ".sh", ".js", ".ts", ".toml", ".yml", ".yaml"}
+    source_suffixes = {".py", ".swift", ".c", ".h", ".sh", ".js", ".mjs", ".ts", ".mts", ".toml", ".yml", ".yaml"}
     fragments = forbidden_fragments()
     pattern = re.compile("|".join(
         re.escape(s) if index == 2 else "(?i:" + re.escape(s) + ")"
@@ -52,14 +53,21 @@ def violations(root: Path) -> list[str]:
                 lines = content.splitlines()
                 # SwiftPM requires its version directive on the first line.
                 header = lines[:2] if relative == "Package.swift" else lines[:1]
-                if not any("SPDX-License-Identifier: MIT" in line for line in header):
-                    issues.append(f"{relative}: missing leading MIT SPDX header")
+                # The ERFA translation keeps its upstream licence instead of ours.
+                licence = "BSD-3-Clause" if relative.startswith("typescript/src/erfa/") else "MIT"
+                if not any("SPDX-License-Identifier: " + licence in line for line in header):
+                    issues.append(f"{relative}: missing leading {licence} SPDX header")
         # Dependency declarations are checked regardless of source suffix.
         if path.name in {"pyproject.toml", "Package.swift", "package.json"} or (
             "requirements" in path.name and path.suffix == ".txt"
         ) or path.suffix == ".lock":
             content = path.read_text(encoding="utf-8").lower()
             if fragments[0] in content or fragments[4].lower() in content:
+                issues.append(f"{relative}: excluded dependency")
+        if path.name == "package-lock.json":
+            # Compare package names only; integrity hashes can contain any letters.
+            names = json.loads(path.read_text(encoding="utf-8")).get("packages", {})
+            if any(pattern.search(name) for name in names):
                 issues.append(f"{relative}: excluded dependency")
     data_files = [p for p in paths if p.endswith(".bsp")]
     if len(data_files) > 1:

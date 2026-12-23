@@ -554,3 +554,26 @@ changes and at most 0.542236 microseconds of root movement from 1.1.0, which
 is explicitly disclosed in LATITUDE-REPORT.md. Benchmark cities use declared
 coordinates, UT-midnight windows and an additional local-mean-midnight control;
 no downstream implementation or undisclosed application settings were inferred.
+
+## TypeScript port sources recorded before implementation
+
+The port translates this repository's own Swift and Python code and its vendored
+ERFA 2.0.1. No other implementation, port or package is a source.
+Equations, constants and defaults are those already cited in SPEC.md and the
+documents named below; the port adds no numerical convention of its own.
+
+| New source under `typescript/` | Origin / public reference |
+| --- | --- |
+| `src/errors.ts`, `src/options.ts`, `src/math.ts`, `src/index.ts` | Original. Typed errors and defaults mirror the Python and Swift public API; vector algebra is elementary. |
+| `src/calendar.ts` | `python/nirayana/calendar.py`; Meeus, Astronomical Algorithms, chapter 7. |
+| `src/deltaT.ts`, `src/deltaTData.ts` | `python/nirayana/time.py` and the tables attributed in NOTICE-TIME.md; the data file is written by `tools/generate_time_data.py`. The future join is the `match_value_and_rate` rule derived and specified in TIME.md. |
+| `src/time.ts` | `python/nirayana/time.py`, TIME.md; ERFA `dtdb`. |
+| `src/spk.ts`, `src/coverage.ts` | `python/nirayana/spk.py`, `coverage.py`, SPK.md; NAIF SPK and DAF Required Reading. |
+| `src/node.ts` | Original file loading for Node; no numerical content. |
+| `src/erfa/*.ts` | Translated from the vendored `Sources/CERFA/*.c` (ERFA 2.0.1, commit `9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3`, BSD-3-Clause). Each file names its C routines. `src/erfa/LICENSE` is the verbatim ERFA licence. |
+| `src/ayanamsa.ts` | `python/nirayana/ayanamsa.py`, AYANAMSA-ANCHORS.md; ERFA `p06e`, `nut06a`. |
+| `src/positions.ts`, `src/ephemeris.ts` | `python/nirayana/positions.py`, `ephemeris.py`, POSITIONS.md. |
+| `src/angles.ts` | `python/nirayana/angles.py`, ANGLES.md. |
+| `src/events.ts` | `python/nirayana/events.py`, RISE-SET.md. |
+| `src/eclipses.ts` | `python/nirayana/eclipses.py`, SPEC.md M5 and its cited NASA pages. |
+| `test/*.ts`, `bench/typescript_parity.py` | Original. Accuracy keys come only from the pinned `tests/vectors/` files. Comparisons with Python and with pinned pyerfa 2.0.1.5 are parity evidence, never accuracy keys. |

@@ -1,0 +1,36 @@
+{
+  "name": "nirayana",
+  "version": "1.2.0-dev.0",
+  "private": true,
+  "description": "Clean-room sidereal ephemeris from JPL DE440, in pure TypeScript",
+  "license": "MIT AND BSD-3-Clause AND CC-BY-4.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "typecheck": "npm run build && tsc -p tsconfig.test.json",
+    "test": "npm run typecheck && node --experimental-vm-modules --no-warnings --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

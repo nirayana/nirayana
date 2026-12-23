@@ -8,7 +8,9 @@ apart from the small generated test subset under tests/data/.
 
 Vendored ERFA 2.0.1, commit 9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3:
 M1 contains dtdb.c and its public headers unchanged. M2 adds 24 unchanged
-routines listed in docs/PROVENANCE-ERFA-M2.md and original MIT adapters. The following BSD-3-Clause
+routines listed in docs/PROVENANCE-ERFA-M2.md and original MIT adapters.
+typescript/src/erfa/ is a modified translation of those routines into TypeScript,
+under the same licence. The following BSD-3-Clause
 licence is reproduced verbatim from the official release.
 
 Copyright (C) 2013-2021, NumFOCUS Foundation.

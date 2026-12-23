@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: MIT
+import { JulianDate, secondsFromJ2000 } from './calendar.js';
+import { InvalidSPKError, SPKCoverageError } from './errors.js';
+import type { SPKSegment } from './spk.js';
+import type { Instant } from './time.js';
+
+/** A closed interval of TDB seconds from JD 2451545.0. */
+export interface CoverageInterval {
+  readonly startSeconds: number;
+  readonly endSeconds: number;
+}
+
+/** Gregorian TDB date and Julian date of a time in TDB seconds, for messages. */
+export function dateLabel(seconds: number): string {
+  const julian = JulianDate.fromValue(2451545.0 + seconds / 86400.0);
+  const { year, month, day, hour } = julian.toCalendar();
+  const digits = (value: number, width: number): string => String(value).padStart(width, '0');
+  const label = year < 0 ? `-${digits(-year, 3)}` : digits(year, 4);
+  return `${label}-${digits(month, 2)}-${digits(day, 2)} ${hour.toFixed(9).padStart(12, '0')}h TDB (JD ${julian.value.toFixed(9)})`;
+}
+
+/** Explicit closed TDB support intervals; there is no ephemeris fallback. */
+export class KernelCoverage {
+  readonly intervals: readonly CoverageInterval[];
+
+  constructor(intervals: readonly CoverageInterval[]) {
+    this.intervals = Object.freeze(intervals.map((interval) => Object.freeze({ ...interval })));
+    Object.freeze(this);
+  }
+
+  static fullDE440(): KernelCoverage {
+    return new KernelCoverage([{ startSeconds: -14200747200.0, endSeconds: 20514081600.0 }]);
+  }
+
+  /** Intersect, across targets, the union of each target's segment intervals. */
+  static fromSegments(segments: readonly SPKSegment[]): KernelCoverage {
+    const groups = new Map<number, CoverageInterval[]>();
+    for (const { target, startSeconds, endSeconds } of segments) {
+      const group = groups.get(target);
+      if (group) group.push({ startSeconds, endSeconds });
+      else groups.set(target, [{ startSeconds, endSeconds }]);
+    }
+    let common: CoverageInterval[] | undefined;
+    for (const group of groups.values()) {
+      group.sort((a, b) => a.startSeconds - b.startSeconds || a.endSeconds - b.endSeconds);
+      const union: CoverageInterval[] = [];
+      for (const interval of group) {
+        const prior = union[union.length - 1];
+        if (prior && interval.startSeconds <= prior.endSeconds) {
+          union[union.length - 1] = {
+            startSeconds: prior.startSeconds,
+            endSeconds: Math.max(prior.endSeconds, interval.endSeconds),
+          };
+        } else {
+          union.push(interval);
+        }
+      }
+      common = common === undefined ? union : common.flatMap((a) => union
+        .map((b) => ({
+          startSeconds: Math.max(a.startSeconds, b.startSeconds),
+          endSeconds: Math.min(a.endSeconds, b.endSeconds),
+        }))
+        .filter((interval) => interval.startSeconds <= interval.endSeconds));
+    }
+    if (common === undefined || common.length === 0) {
+      throw new InvalidSPKError('kernel has no common coverage across its targets');
+    }
+    return new KernelCoverage(common);
+  }
+
+  get description(): string {
+    return this.intervals
+      .map((interval) => `${dateLabel(interval.startSeconds)} through ${dateLabel(interval.endSeconds)}`)
+      .join('; ');
+  }
+
+  /** Throw unless one interval holds the instant, or the whole span through `end`. */
+  require(instant: Instant, end: Instant = instant): void {
+    const first = secondsFromJ2000(instant.tdb);
+    const last = secondsFromJ2000(end.tdb);
+    if (!this.intervals.some((item) => item.startSeconds <= first && first <= last && last <= item.endSeconds)) {
+      throw new SPKCoverageError(
+        `request outside kernel coverage; supported range: ${this.description}; no analytic fallback`);
+    }
+  }
+}

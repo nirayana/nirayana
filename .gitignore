@@ -14,3 +14,4 @@ build/
 .pytest_cache/
 .DS_Store
 .local/
+node_modules/

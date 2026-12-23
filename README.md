@@ -299,6 +299,20 @@ redistributed, under `tests/data/`. No full kernels or Git LFS are used.
 See [exact coverage, sizes and measured memory](docs/KERNELS.md) for DE440s,
 full DE440 and the subset, plus verified iOS build details.
 
+## TypeScript
+
+`typescript/` holds an unpublished pure TypeScript port with the same defaults and
+no runtime dependencies. The core takes the kernel as bytes and runs in browsers;
+`nirayana/node` adds file loading. See [usage, checks and parity](docs/TYPESCRIPT.md).
+
+```ts
+import { Instant } from 'nirayana';
+import { openEphemeris } from 'nirayana/node';
+
+const eph = await openEphemeris(kernelPath);
+const moon = eph.position('moon', Instant.fromCalendar(2026, 3, 21));
+```
+
 ## Validation and development
 
 Both languages run the same JPL testpo.440 vector keys. Recorded JPL Horizons
@@ -357,7 +371,7 @@ source; its numerical definition is unresolved. NASA eclipse canons provide M5
 count, type and TT validation. JPL Horizons and testpo provide independent
 numerical references. Exact links and per-file sources are in provenance.
 
-Nirayana code is MIT; vendored ERFA is BSD-3-Clause. Historical numerical tables
+Nirayana code is MIT; vendored ERFA and its TypeScript translation are BSD-3-Clause. Historical numerical tables
 retain their CC-BY-4.0 attribution. See [LICENSE](LICENSE), [NOTICE](NOTICE)
 and [time-data attribution](docs/NOTICE-TIME.md). JPL ephemeris data is downloaded
 at use time, apart from the small test subset.

@@ -47,6 +47,26 @@ jobs:
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: swift test --scratch-path /tmp/nirayana-build
 
+  typescript:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+        working-directory: typescript
+      - run: npm test
+        working-directory: typescript
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install './python[test]'
+      - run: python bench/typescript_parity.py
+
   release-gate:
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -66,3 +86,22 @@ jobs:
         with:
           name: release-gate
           path: release-gate.md
+
+  typescript-full:
+    needs: release-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/nirayana/release/a4ce9bf9b3282becc9f4b2ac3cebe03a2ae7599981aabd7265fd8482fff7c4b5
+          key: jpl-de440-a4ce9bf9b3282becc9f4b2ac3cebe03a2ae7599981aabd7265fd8482fff7c4b5
+          fail-on-cache-miss: true
+      - run: npm ci
+        working-directory: typescript
+      # Naming the kernel makes a missing file fail instead of falling back to the subset.
+      - run: NIRAYANA_DE440=~/.cache/nirayana/release/a4ce9bf9b3282becc9f4b2ac3cebe03a2ae7599981aabd7265fd8482fff7c4b5/de440.bsp npm test
+        working-directory: typescript

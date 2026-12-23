@@ -36,6 +36,15 @@ def main() -> None:
     swift.extend(f"        ({day}, {repr(value)})," for day, value in observed)
     swift.extend(["    ]", "}", ""])
     (ROOT / "Sources/Nirayana/DeltaTData.swift").write_text("\n".join(swift))
+    typescript = ["// SPDX-License-Identifier: MIT", "// " + attribution, "",
+                  "/** Start year, end year and four cubic coefficients. */",
+                  "export const SPLINE: ReadonlyArray<readonly [number, number, number, number, number, number]> = ["]
+    typescript.extend("  [" + ", ".join(repr(value) for value in row) + "]," for row in spline)
+    typescript.extend(["];", "", "/** Julian day number at 0h and observed TT minus UT1 in seconds. */",
+                       "export const OBSERVED: ReadonlyArray<readonly [number, number]> = ["])
+    typescript.extend(f"  [{day}, {repr(value)}]," for day, value in observed)
+    typescript.extend(["];", ""])
+    (ROOT / "typescript/src/deltaTData.ts").write_text("\n".join(typescript))
 
 
 if __name__ == "__main__":
