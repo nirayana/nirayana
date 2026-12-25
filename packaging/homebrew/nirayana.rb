@@ -9,11 +9,15 @@ class Nirayana < Formula
   license all_of: ["MIT", "BSD-3-Clause", "CC-BY-4.0"]
 
   uses_from_macos "swift" => :build
+  uses_from_macos "curl"
 
   deny_network_access!
 
   def install
-    system "swift", "build", *std_swift_args, "--product", "nirayana"
+    args = std_swift_args
+    # The default build system clears the variables that Homebrew's Linux compiler wrapper needs.
+    args += ["--build-system", "native"] if OS.linux?
+    system "swift", "build", *args, "--product", "nirayana"
     bin.install ".build/release/nirayana"
   end
 
