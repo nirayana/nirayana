@@ -299,11 +299,8 @@ private func withServer(_ folder: URL, _ body: (URL) throws -> Void) throws {
     // On Linux a child of a test inherits a blocked SIGTERM, so terminate() would never end it.
     defer { kill(server.processIdentifier, SIGKILL); server.waitUntilExit() }
     // Its first line ends with the address: "... port 49152 (http://127.0.0.1:49152/) ..."
-    var line = ""
-    while !line.contains("/)"), case let data = out.fileHandleForReading.availableData, !data.isEmpty {
-        line += String(decoding: data, as: UTF8.self)
-    }
-    let address = line.split(whereSeparator: { "()".contains($0) }).first { $0.hasPrefix("http://127.0.0.1:") }
+    let line = try KernelStore.read(out) { $0.contains(UInt8(ascii: "\n")) }
+    let address = String(decoding: line, as: UTF8.self).split(whereSeparator: { "()".contains($0) }).first { $0.hasPrefix("http://127.0.0.1:") }
     let url = try #require(address.flatMap { URL(string: String($0)) })
     try body(url)
 }
@@ -351,7 +348,7 @@ private final class BundleToken {}
         process.arguments = arguments
         process.standardOutput = out; process.standardError = err
         try process.run()
-        let output = out.fileHandleForReading.readDataToEndOfFile(), errors = err.fileHandleForReading.readDataToEndOfFile()
+        let output = try KernelStore.read(out), errors = try KernelStore.read(err)
         process.waitUntilExit()
         return Outcome(code: process.terminationStatus, out: String(decoding: output, as: UTF8.self),
                        err: String(decoding: errors, as: UTF8.self))

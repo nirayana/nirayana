@@ -102,7 +102,7 @@ struct KernelStore: Sendable {
         process.arguments = ["sha256sum", file.path]
         process.standardOutput = pipe
         try process.run()
-        let output = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+        let output = String(decoding: try read(pipe), as: UTF8.self)
         process.waitUntilExit()
         // sha256sum starts the line with a backslash when it has to escape the file name.
         let digest = output.drop { $0 == "\\" }.prefix(64)
@@ -110,6 +110,18 @@ struct KernelStore: Sendable {
             throw CLIError(code: 1, message: "could not run sha256sum to verify \(file.path)")
         }
         return String(digest)
+    }
+
+    /// Reads to the end, or until `done`. A signal can interrupt a read; Foundation on Linux then stops the program.
+    static func read(_ pipe: Pipe, until done: (Data) -> Bool = { _ in false }) throws -> Data {
+        var data = Data(), buffer = [UInt8](repeating: 0, count: 4096)
+        while !done(data) {
+            let count = Foundation.read(pipe.fileHandleForReading.fileDescriptor, &buffer, buffer.count)
+            if count > 0 { data.append(contentsOf: buffer[..<count]) }
+            else if count == 0 { break }
+            else if errno != EINTR { throw CocoaError(.fileReadUnknown) }
+        }
+        return data
     }
     #endif
 }
