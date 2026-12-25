@@ -1,7 +1,7 @@
 # Nirayana
 
-**Build with the sky.** A sidereal ephemeris for Python 3.10+, using NASA JPL
-DE440 for planetary positions. The same library is available for Swift and TypeScript.
+**Build with the sky.** A sidereal ephemeris for Python 3.11 to 3.15, using
+NASA JPL DE440 for planetary positions. The same library is available for Swift and TypeScript.
 
 It covers planetary positions, calendars and time scales, explicit ayanamsa
 anchors, sidereal time, chart angles, Sun and Moon rise and set, and global

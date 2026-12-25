@@ -8,8 +8,8 @@ conditioning. See [the latitude report](LATITUDE-REPORT.md) for timings and audi
 Nirayana exposes explicit physical and time conventions. Start with the
 [conventions table](CONVENTIONS.md), select a hash-verified JPL kernel covering
 your application's dates, and compare outputs with those choices held fixed.
-Swift requires Swift 6 / iOS 18 or macOS 14; Python requires 3.10+. UT means
-UT1, never implicitly UTC. Angles are degrees, distances au, rates per day.
+Swift requires Swift 6 / iOS 18 or macOS 14; Python 3.11 to 3.15 is supported.
+UT means UT1, never implicitly UTC. Angles are degrees, distances au, rates per day.
 
 ## Call mapping
 

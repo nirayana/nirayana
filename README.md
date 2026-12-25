@@ -90,7 +90,8 @@ the repository root. For the published release, install by version:
 .package(url: "https://github.com/nirayana/nirayana.git", from: "1.2.0")
 ```
 
-Add the `Nirayana` library product to your target. Python requires 3.10 or newer:
+Add the `Nirayana` library product to your target. Python is supported on the
+releases that still receive updates, 3.11 to 3.15:
 
 ```sh
 pip install nirayana
@@ -99,7 +100,8 @@ pip install nirayana
 Python uses NumPy and pyerfa 2.0.1.5 (ERFA 2.0.1). Swift vendors the matching
 ERFA routines and headers under their BSD-3-Clause licence.
 
-TypeScript runs in browsers and in Node 22.18 or newer, with no dependencies:
+TypeScript runs in browsers and in the Node LTS releases, 22, 24 and 26, with no
+dependencies:
 
 ```sh
 npm install nirayana

@@ -40,7 +40,7 @@ Only one small, generated test SPK may be tracked under tests/data/.
 
 ## Development and review
 
-Use Swift 6, Python 3.10 or newer and, for the TypeScript port, Node 22.18 or newer. Run:
+Use Swift 6, Python 3.11 to 3.15 and, for the TypeScript port, a Node LTS release (22, 24 or 26). Run:
 
 ```sh
 python3 -m venv /tmp/nirayana-env
