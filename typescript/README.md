@@ -16,7 +16,7 @@ npm install nirayana
 curl -O https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
 ```
 
-The JPL data file (33 MB, roughly 1849 to 2150) is a separate download. No
+The JPL data file (33 MB, years 1850 to 2149) is a separate download. No
 kernel is packaged.
 
 ## Use

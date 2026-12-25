@@ -13,7 +13,8 @@ margin. File sizes are exact, in bytes, not compressed download estimates.
 
 The 1800–2200 subset's endpoint is January 1, so it cannot validate a June
 2200 key. Select exact dates required by the application, with probe margins,
-and do not interpret a rounded year label as whole-year coverage.
+and do not interpret a rounded year label as whole-year coverage. The whole
+years in DE440s are 1850 to 2149, and in DE440 1550 to 2649.
 
 ```sh
 python tools/fetch_de440.py de440s.bsp
