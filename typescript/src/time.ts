@@ -15,7 +15,8 @@ function julian(value: JulianDate | number): JulianDate {
   return value instanceof JulianDate ? value : JulianDate.fromValue(value);
 }
 
-function requireModel(model: DeltaTModel): void {
+/** Check a model before any search, so that an empty result cannot hide a bad one. */
+export function requireModel(model: DeltaTModel): void {
   if (typeof model?.seconds !== 'function') throw new TimeError('deltaT must be a model with a seconds method');
 }
 

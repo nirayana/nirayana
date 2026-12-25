@@ -8,7 +8,7 @@ import { EclipseError, SPKCoverageError } from './errors.js';
 import { dot, norm, RADIANS, subtract, type Vector3 } from './math.js';
 import { finiteNumber, requireChoice, requirePlainObject, resolveOptions, type Resolved } from './options.js';
 import { AU_KM, defaultPositionOptions, direction, sampleContext, unit } from './positions.js';
-import { Instant } from './time.js';
+import { Instant, requireModel } from './time.js';
 
 export type EclipseBody = 'solar' | 'lunar';
 export type EclipseKind = 'total' | 'annular' | 'hybrid' | 'partial' | 'penumbral';
@@ -354,6 +354,7 @@ export function eclipses(ephemeris: Ephemeris, start: Instant, end: Instant, que
     throw new EclipseError('start and end must be Instant values');
   }
   if (body !== undefined) requireChoice(body, ['solar', 'lunar'], 'body', EclipseError);
+  requireModel(model);
   const options = eclipseOptions(supplied);
   const first = secondsFromJ2000(start.tt);
   const last = secondsFromJ2000(end.tt);
@@ -409,7 +410,7 @@ export function nextEclipse(ephemeris: Ephemeris, after: Instant, body: EclipseB
                             query: NextEclipseQuery): Eclipse | undefined {
   if (!(after instanceof Instant)) throw new EclipseError('after must be an Instant');
   requirePlainObject(query, EclipseError);
-  if (query.body !== undefined) throw new EclipseError('unknown option body');
+  if (Object.hasOwn(query, 'body')) throw new EclipseError('unknown option body');
   const { windowDays = 370.0, deltaT: model = new ConstantDeltaT(after.deltaTSeconds), ...supplied } = query;
   if (!Number.isFinite(windowDays) || windowDays <= 0 || !Number.isFinite(windowDays * 86400.0)) {
     throw new EclipseError('windowDays must be positive and finite with a finite duration');

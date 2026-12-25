@@ -2,7 +2,7 @@
 // Structural specification tests; synthetic polynomials are not astronomy keys.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { InvalidSPKError, KernelCoverage, SPK, SPKCoverageError, SPKError, SPKPathError, UnsupportedSPKError, type SPKSegment } from 'nirayana';
+import { Instant, InvalidSPKError, KernelCoverage, SPK, SPKCoverageError, SPKError, SPKPathError, UnsupportedSPKError, type SPKSegment } from 'nirayana';
 
 type Segment = readonly [target: number, center: number, kind: number, coefficients: number[][]];
 const STANDARD: Segment[] = [[301, 3, 2, [[1, 2, 3, 4], [0, 0, 0, 0], [7, 0, 0, 0]]]];
@@ -122,6 +122,12 @@ test('kernel coverage merges adjacent segments and keeps gaps', () => {
   assert.deepEqual(KernelCoverage.fromSegments(segments).intervals,
     [{ startSeconds: 5, endSeconds: 20 }, { startSeconds: 30, endSeconds: 35 }]);
   assert.throws(() => KernelCoverage.fromSegments([]), InvalidSPKError);
+});
+
+test('coverage beyond the calendar is reported in seconds, still as a coverage error', () => {
+  const coverage = new KernelCoverage([{ startSeconds: 1e15, endSeconds: 2e15 }]);
+  assert.equal(coverage.description, '1000000000000000 TDB seconds through 2000000000000000 TDB seconds');
+  assert.throws(() => coverage.require(new Instant(2451545)), SPKCoverageError);
 });
 
 test('segment data may not overlap the name record', () => {

@@ -10,7 +10,7 @@ import {
   finiteNumber, requireBoolean, requireChoice, requirePlainObject, resolveOptions, type Resolved,
 } from './options.js';
 import { AU_KM, defaultPositionOptions, direction, orientation, sampleContext } from './positions.js';
-import { Instant } from './time.js';
+import { Instant, requireModel } from './time.js';
 
 export type EventBody = 'sun' | 'moon';
 
@@ -529,6 +529,7 @@ export function riseSetSeries(ephemeris: Ephemeris, body: EventBody, start: Inst
   }
   requirePlainObject(query, EventError);
   const { deltaT: model = defaultDeltaT, ...supplied } = query;
+  requireModel(model);
   const options = eventOptions(supplied);
   requireBody(body);
   if (!(observer instanceof Observer)) throw new EventError('event series requires an Observer');

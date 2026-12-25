@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { JulianDate, secondsFromJ2000 } from './calendar.js';
+import { JulianDate, secondsFromJ2000, type CalendarDate } from './calendar.js';
 import { InvalidSPKError, SPKCoverageError } from './errors.js';
 import type { SPKSegment } from './spk.js';
 import type { Instant } from './time.js';
@@ -10,10 +10,17 @@ export interface CoverageInterval {
   readonly endSeconds: number;
 }
 
-/** Gregorian TDB date and Julian date of a time in TDB seconds, for messages. */
+/** Gregorian TDB date and Julian date of a time in TDB seconds, for messages; the seconds outside the calendar's range. */
 export function dateLabel(seconds: number): string {
-  const julian = JulianDate.fromValue(2451545.0 + seconds / 86400.0);
-  const { year, month, day, hour } = julian.toCalendar();
+  let julian: JulianDate;
+  let date: CalendarDate;
+  try {
+    julian = JulianDate.fromValue(2451545.0 + seconds / 86400.0);
+    date = julian.toCalendar();
+  } catch {
+    return `${seconds} TDB seconds`;
+  }
+  const { year, month, day, hour } = date;
   const digits = (value: number, width: number): string => String(value).padStart(width, '0');
   const label = year < 0 ? `-${digits(-year, 3)}` : digits(year, 4);
   return `${label}-${digits(month, 2)}-${digits(day, 2)} ${hour.toFixed(9).padStart(12, '0')}h TDB (JD ${julian.value.toFixed(9)})`;

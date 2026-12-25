@@ -12,6 +12,8 @@ import { ROOT, subset } from './fixtures.ts';
 
 const at = new Instant(2460409.25, new ConstantDeltaT(69));
 const later = new Instant(2460420.25, new ConstantDeltaT(69));
+/** No eclipse falls between `later` and this. */
+const quiet = new Instant(2460425.25, new ConstantDeltaT(69));
 const site = new Observer(28.6, 77.2, 200);
 const wrong = (value: unknown): never => value as never;
 
@@ -44,6 +46,7 @@ test('queries meant for another method neither compile nor pass', () => {
   const eclipse: EclipseQuery = { body: 'lunar' };
   // @ts-expect-error the method already names the body
   assert.throws(() => subset.nextSolarEclipse(at, eclipse), EclipseError);
+  assert.throws(() => subset.nextSolarEclipse(at, { body: undefined }), EclipseError);
   const window: EventQuery = { windowDays: 2 };
   // @ts-expect-error a series has fixed one-day windows
   assert.throws(() => subset.riseSetSeries('sun', at, 1, site, window), EventError);
@@ -73,8 +76,15 @@ test('bodies and clock models of the wrong type raise typed errors', () => {
     assert.throws(() => new Instant(2451545, wrong(deltaT)), TimeError);
     assert.throws(() => Instant.fromTt(2451545, wrong(deltaT)), TimeError);
     assert.throws(() => subset.nextRise('sun', at, site, { deltaT: wrong(deltaT) }), TimeError);
-    assert.throws(() => subset.riseSetSeries('sun', at, 1, site, { deltaT: wrong(deltaT) }), TimeError);
     assert.throws(() => subset.nextSolarEclipse(at, { deltaT: wrong(deltaT) }), TimeError);
+    // No day, no eclipse in the window, and an empty window: none may return [] for a bad model.
+    for (const days of [0, 1]) {
+      assert.throws(() => subset.riseSetSeries('sun', at, days, site, { deltaT: wrong(deltaT) }), TimeError);
+    }
+    for (const end of [later, quiet]) {
+      assert.deepEqual(subset.eclipses(later, end), []);
+      assert.throws(() => subset.eclipses(later, end, { deltaT: wrong(deltaT) }), TimeError);
+    }
   }
 });
 

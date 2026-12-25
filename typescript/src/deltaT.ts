@@ -89,7 +89,7 @@ export class DefaultDeltaT implements DeltaTModel {
       throw new TimeError('extrapolation join must be match_value_and_rate, match_endpoint, or published_unshifted');
     }
     const first = new JulianDate(OBSERVED[0]![0]);
-    const start = observationStart ?? first;
+    const start = observationStart === undefined ? first : observationStart;
     const end = new CalendarDate(2019, 1, 1).toJulianDate();
     if (!(start instanceof JulianDate) || compareDates(start, first) < 0 || compareDates(start, end) > 0) {
       throw new TimeError('observation handoff must be from 1973-02-01 through 2019-01-01');

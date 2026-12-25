@@ -104,7 +104,7 @@ test('the observation handoff has inclusive limits', () => {
   for (const observationStart of [date(1973, 2), date(2019)]) {
     assert.equal(new DefaultDeltaT({ observationStart }).regime(observationStart), 'observed');
   }
-  for (const observationStart of [date(1973, 1, 31), date(2019, 1, 2), {} as JulianDate]) {
+  for (const observationStart of [date(1973, 1, 31), date(2019, 1, 2), {} as JulianDate, null as unknown as JulianDate]) {
     assert.throws(() => new DefaultDeltaT({ observationStart }), TimeError);
   }
 });
