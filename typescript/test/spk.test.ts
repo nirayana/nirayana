@@ -124,6 +124,18 @@ test('kernel coverage merges adjacent segments and keeps gaps', () => {
   assert.throws(() => KernelCoverage.fromSegments([]), InvalidSPKError);
 });
 
+test('explicit coverage intervals must be finite, ascending and separate', () => {
+  const make = (...pairs: [number, number][]): KernelCoverage =>
+    new KernelCoverage(pairs.map(([startSeconds, endSeconds]) => ({ startSeconds, endSeconds })));
+  assert.equal(make([0, 10], [20, 20]).intervals.length, 2);
+  assert.throws(() => make(), SPKError);
+  for (const bad of [[NaN, 1], [0, Infinity], [2, 1]] as [number, number][]) assert.throws(() => make(bad), SPKError);
+  for (const [first, second] of [[[20, 30], [0, 10]], [[0, 10], [5, 20]], [[0, 10], [10, 20]]] as [number, number][][]) {
+    assert.throws(() => make(first!, second!), SPKError);
+  }
+  for (const value of [null, undefined, {}, 'x', [null]]) assert.throws(() => new KernelCoverage(value as never), SPKError);
+});
+
 test('coverage beyond the calendar is reported in seconds, still as a coverage error', () => {
   const coverage = new KernelCoverage([{ startSeconds: 1e15, endSeconds: 2e15 }]);
   assert.equal(coverage.description, '1000000000000000 TDB seconds through 2000000000000000 TDB seconds');
@@ -152,4 +164,13 @@ test('the snapshot is isolated from its input and accepts offset views', () => {
   padded.fill(0);
   assert.deepEqual(kernel.state(301, 3), expected);
   assert.equal(kernel.storageByteLength, original.length);
+});
+
+test('data already transferred elsewhere is an SPKError', () => {
+  for (const pick of [(bytes: Uint8Array<ArrayBuffer>) => bytes, (bytes: Uint8Array<ArrayBuffer>) => bytes.buffer]) {
+    const bytes = syntheticSpk();
+    const data = pick(bytes);
+    structuredClone(bytes.buffer, { transfer: [bytes.buffer] });
+    assert.throws(() => new SPK(data), (error) => error instanceof SPKError && error.cause instanceof TypeError);
+  }
 });

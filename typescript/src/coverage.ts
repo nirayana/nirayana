@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 import { JulianDate, secondsFromJ2000, type CalendarDate } from './calendar.js';
-import { InvalidSPKError, SPKCoverageError } from './errors.js';
+import { InvalidSPKError, SPKCoverageError, SPKError } from './errors.js';
 import type { SPKSegment } from './spk.js';
-import type { Instant } from './time.js';
+import { Instant } from './time.js';
 
 /** A closed interval of TDB seconds from JD 2451545.0. */
 export interface CoverageInterval {
@@ -30,7 +30,12 @@ export function dateLabel(seconds: number): string {
 export class KernelCoverage {
   readonly intervals: readonly CoverageInterval[];
 
+  /** Intervals must be finite, ascending and separate. */
   constructor(intervals: readonly CoverageInterval[]) {
+    const valid = Array.isArray(intervals) && intervals.length > 0 && intervals.every((item, index) =>
+      Number.isFinite(item?.startSeconds) && Number.isFinite(item.endSeconds) && item.startSeconds <= item.endSeconds
+      && (index === 0 || intervals[index - 1]!.endSeconds < item.startSeconds));
+    if (!valid) throw new SPKError('coverage requires finite, ascending and separate intervals');
     this.intervals = Object.freeze(intervals.map((interval) => Object.freeze({ ...interval })));
     Object.freeze(this);
   }
@@ -83,6 +88,7 @@ export class KernelCoverage {
 
   /** Throw unless one interval holds the instant, or the whole span through `end`. */
   require(instant: Instant, end: Instant = instant): void {
+    if (!(instant instanceof Instant) || !(end instanceof Instant)) throw new SPKError('coverage requires Instant values');
     const first = secondsFromJ2000(instant.tdb);
     const last = secondsFromJ2000(end.tdb);
     if (!this.intervals.some((item) => item.startSeconds <= first && first <= last && last <= item.endSeconds)) {

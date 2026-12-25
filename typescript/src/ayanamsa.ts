@@ -5,7 +5,7 @@ import { p06eGeneralPrecession } from './erfa/precession.js';
 import { PositionError } from './errors.js';
 import { DEGREES, wrapDegrees } from './math.js';
 import { finiteNumber, requireBoolean, requireChoice, resolveOptions } from './options.js';
-import type { Instant } from './time.js';
+import { Instant } from './time.js';
 
 export type AyanamsaName = 'tropical' | 'lahiri' | 'krishnamurti' | 'raman' | 'fagan_bradley' | 'yukteshwar';
 
@@ -85,6 +85,7 @@ export class Ayanamsa {
 
   /** Ayanamsa at the instant's TT, in degrees. Needs no kernel. */
   degrees(at: Instant): number {
+    if (!(at instanceof Instant)) throw new PositionError('ayanamsa requires an Instant');
     if (this.epoch === undefined || this.epochDegrees === undefined) return 0.0;
     const [first, second] = at.tt.parts;
     const before = p06eGeneralPrecession(...this.epoch.parts);

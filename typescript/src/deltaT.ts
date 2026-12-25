@@ -60,6 +60,10 @@ export function remainingGap(gap: number, gapRate: number, elapsed: number): num
   return (gap - fading) * Math.exp(-elapsed / 1000.0) + fading * Math.exp(-elapsed / 20.0);
 }
 
+function requireDate(ut: unknown): void {
+  if (!(ut instanceof JulianDate)) throw new TimeError('Delta T requires a JulianDate');
+}
+
 /** Index of the last row whose leading value does not exceed `key`. */
 function rowIndex(rows: ReadonlyArray<readonly [number, ...number[]]>, key: number): number {
   let low = 0;
@@ -100,6 +104,7 @@ export class DefaultDeltaT implements DeltaTModel {
   }
 
   regime(ut: JulianDate): DeltaTRegime {
+    requireDate(ut);
     if (ut.decimalYear() < -720.0) return 'ancient_extrapolation';
     if (compareDates(ut, this.observationStart) < 0) return 'historical_spline';
     const lastDay = OBSERVED[OBSERVED.length - 1]![0];
@@ -108,6 +113,7 @@ export class DefaultDeltaT implements DeltaTModel {
   }
 
   seconds(ut: JulianDate): number {
+    requireDate(ut);
     const year = ut.decimalYear();
     const join = this.extrapolationJoin;
     switch (this.regime(ut)) {

@@ -70,7 +70,14 @@ function snapshot(data: ArrayBuffer | Uint8Array): Uint8Array<ArrayBuffer> {
     throw new SPKError('SPK data must be an ArrayBuffer or Uint8Array');
   }
   // The constructor copies a typed array but only wraps a buffer; Buffer.slice would share memory.
-  return new Uint8Array(ArrayBuffer.isView(data) ? data : data.slice(0));
+  try {
+    return new Uint8Array(ArrayBuffer.isView(data) ? data : data.slice(0));
+  } catch (cause) {
+    // For example, a buffer already transferred to a worker.
+    const error = new SPKError(`cannot copy SPK data: ${cause instanceof Error ? cause.message : String(cause)}`);
+    error.cause = cause;
+    throw error;
+  }
 }
 
 interface ParsedFile {
@@ -243,7 +250,7 @@ export class SPK {
   /** Evaluate one segment, including both coverage endpoints. */
   segmentState(segment: SPKSegment, tdbSeconds: number): StateVector {
     const own = this.segments.find((item) => item === segment
-      || (Object.keys(item) as (keyof SPKSegment)[]).every((key) => item[key] === segment[key]));
+      || (Object.keys(item) as (keyof SPKSegment)[]).every((key) => item[key] === segment?.[key]));
     if (own === undefined) throw new InvalidSPKError('segment does not belong to this SPK');
     return this.#evaluate(own, tdbSeconds);
   }

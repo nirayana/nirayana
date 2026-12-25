@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  AngleError, ConstantDeltaT, EclipseError, EventError, Instant, NirayanaError, Observer, PositionError, SPK, TimeError,
+  AngleError, Ayanamsa, ConstantDeltaT, DefaultDeltaT, EclipseError, EventError, Instant, InvalidSPKError, Observer,
+  PositionError, Sidereal, SPK, SPKError, TimeError,
   type AnglesQuery, type Body, type EclipseQuery, type EventQuery, type PositionQuery,
 } from 'nirayana';
 import { ROOT, subset } from './fixtures.ts';
@@ -88,9 +89,27 @@ test('bodies and clock models of the wrong type raise typed errors', () => {
   }
 });
 
+test('a value that is not an Instant or JulianDate raises a typed error', () => {
+  const lahiri = new Ayanamsa('lahiri', { anchorMode: 'reference_j2000' });
+  for (const value of [null, {}, 2451545, 'x', at.ut.value, []]) {
+    assert.throws(() => subset.state(301, 399, wrong(value)), SPKError);
+    assert.throws(() => subset.coverage.require(wrong(value)), SPKError);
+    assert.throws(() => subset.coverage.require(at, wrong(value)), SPKError);
+    // Tropical is zero at every instant, but not at something else.
+    for (const ayanamsa of [lahiri, new Ayanamsa('tropical')]) {
+      assert.throws(() => ayanamsa.degrees(wrong(value)), PositionError);
+      assert.throws(() => new Sidereal(ayanamsa).degrees(wrong(value)), PositionError);
+    }
+    assert.throws(() => new DefaultDeltaT().seconds(wrong(value)), TimeError);
+    assert.throws(() => new DefaultDeltaT().regime(wrong(value)), TimeError);
+  }
+});
+
 test('segments are matched by value, as in Python', () => {
   const copy = new SPK(readFileSync(join(ROOT, 'tests/data/de440-test.bsp')));
   const segment = subset.kernel.segments[0]!;
   assert.deepEqual(copy.segmentState(segment, 0), subset.kernel.segmentState(segment, 0));
-  assert.throws(() => copy.segmentState({ ...segment, target: 77 }, 0), NirayanaError);
+  for (const other of [{ ...segment, target: 77 }, null, undefined, 5]) {
+    assert.throws(() => copy.segmentState(wrong(other), 0), InvalidSPKError);
+  }
 });
