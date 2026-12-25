@@ -88,3 +88,10 @@ Keep profile and benchmark results for the full public pipeline, including
 rates. Use `bench/release.py` with an optimized Swift probe and run timings
 without competing tests. Version preparation changes package metadata only;
 it does not authorize registry publication, main merges or tag pushes.
+
+Build the npm package before packing it. With npm's `ignore-scripts` setting,
+`npm pack` and `npm publish` skip the `prepack` build and would ship no code:
+
+```sh
+(cd typescript && npm run build && npm pack)
+```
