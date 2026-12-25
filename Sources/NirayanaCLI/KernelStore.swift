@@ -59,22 +59,27 @@ struct KernelStore: Sendable {
         let address = source.appendingPathComponent(pin.name)
         report("Downloading \(pin.name) (\((pin.size + 500_000) / 1_000_000) MB) from \(address.absoluteString)")
         try Download(pin: pin, destination: partial, report: report).run(address)
-        try KernelStore.verify(partial, pin)
+        if let problem = try KernelStore.problem(partial, pin) {
+            throw CLIError(code: 1, message: "the downloaded file \(problem), so it was discarded; try again")
+        }
         try FileManager.default.moveItem(at: partial, to: destination)
         report("Size and SHA-256 verified.")
         return destination
     }
 
     static func verify(_ file: URL, _ pin: KernelPin) throws {
+        if let problem = try problem(file, pin) {
+            throw CLIError(code: 1, message: "\(file.path) \(problem); remove it and try again")
+        }
+    }
+
+    /// How a file differs from its pin, or nil if it matches.
+    private static func problem(_ file: URL, _ pin: KernelPin) throws -> String? {
         // The attributes of a link describe the link, not the file it names.
         let target = file.resolvingSymlinksInPath().path
         let size = try FileManager.default.attributesOfItem(atPath: target)[.size] as? Int ?? -1
-        guard size == pin.size else {
-            throw CLIError(code: 1, message: "\(file.path) has \(size) bytes, expected \(pin.size); remove it and try again")
-        }
-        guard try sha256(file) == pin.sha256 else {
-            throw CLIError(code: 1, message: "\(file.path) does not match its recorded SHA-256; remove it and try again")
-        }
+        guard size == pin.size else { return "has \(size) bytes, expected \(pin.size)" }
+        return try sha256(file) == pin.sha256 ? nil : "does not match its recorded SHA-256"
     }
 
     static func sha256(_ file: URL) throws -> String {
@@ -117,6 +122,7 @@ private final class Download: NSObject, URLSessionDownloadDelegate, @unchecked S
     private let report: @Sendable (String) -> Void
     private let finished = DispatchSemaphore(value: 0)
     private var failure: String?
+    private var wrongSize = false
     private var reported = 0
 
     init(pin: KernelPin, destination: URL, report: @escaping @Sendable (String) -> Void) {
@@ -136,7 +142,7 @@ private final class Download: NSObject, URLSessionDownloadDelegate, @unchecked S
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64,
                     totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         if totalBytesWritten > pin.size || (totalBytesExpectedToWrite > 0 && totalBytesExpectedToWrite != pin.size) {
-            failure = failure ?? serverProblem(downloadTask.response) ?? "the server's file is not the expected \(pin.size) bytes"
+            wrongSize = true
             downloadTask.cancel()
             return
         }
@@ -145,14 +151,15 @@ private final class Download: NSObject, URLSessionDownloadDelegate, @unchecked S
     }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-        failure = failure ?? serverProblem(downloadTask.response)
-        guard failure == nil else { return }
+        guard !wrongSize, serverProblem(downloadTask.response) == nil else { return }
         do { try FileManager.default.moveItem(at: location, to: destination) }
         catch { failure = error.localizedDescription }
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
-        if let error { failure = failure ?? error.localizedDescription }
+        // Linux sets the response only by now. A refusal also explains a wrong size, so it is reported first.
+        failure = serverProblem(task.response) ?? failure
+            ?? (wrongSize ? "the server's file is not the expected \(pin.size) bytes" : error?.localizedDescription)
         finished.signal()
     }
 

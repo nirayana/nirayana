@@ -288,24 +288,52 @@ func riseAndSetMatchTheLibrary(event: String, name: String) throws {
     #expect(outcome.code == 1 && !outcome.err.contains("Error Domain"))
 }
 
-#if os(macOS)  // Foundation on Linux cannot download file: URLs.
+/// Serves a folder on this machine only. Foundation on Linux cannot download file: URLs.
+private func withServer(_ folder: URL, _ body: (URL) throws -> Void) throws {
+    let server = Process(), out = Pipe()
+    server.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+    server.arguments = ["python3", "-u", "-m", "http.server", "0", "--bind", "127.0.0.1", "--directory", folder.path]
+    server.standardOutput = out
+    server.standardError = FileHandle.nullDevice
+    try server.run()
+    // On Linux a child of a test inherits a blocked SIGTERM, so terminate() would never end it.
+    defer { kill(server.processIdentifier, SIGKILL); server.waitUntilExit() }
+    // Its first line ends with the address: "... port 49152 (http://127.0.0.1:49152/) ..."
+    var line = ""
+    while !line.contains("/)"), case let data = out.fileHandleForReading.availableData, !data.isEmpty {
+        line += String(decoding: data, as: UTF8.self)
+    }
+    let address = line.split(whereSeparator: { "()".contains($0) }).first { $0.hasPrefix("http://127.0.0.1:") }
+    let url = try #require(address.flatMap { URL(string: String($0)) })
+    try body(url)
+}
+
 @Test func downloadsAreVerifiedBeforeTheyAreKept() throws {
-    var store = emptyStore()
-    defer { discard(store) }
-    store.source = kernel.deletingLastPathComponent()
     let size = try Data(contentsOf: kernel).count, hash = try KernelStore.sha256(kernel)
     #expect(try KernelStore.systemSHA256(kernel) == hash)
-
-    for bad in [KernelPin(name: kernel.lastPathComponent, size: size, sha256: String(repeating: "0", count: 64)),
-                KernelPin(name: kernel.lastPathComponent, size: size + 1, sha256: hash),
-                KernelPin(name: "absent.bsp", size: size, sha256: hash)] {
-        #expect(throws: CLIError.self) { try store.fetch(bad, report: { _ in }) }
-        #expect(try FileManager.default.contentsOfDirectory(atPath: store.folder.path).isEmpty)
+    let good = KernelPin(name: kernel.lastPathComponent, size: size, sha256: hash)
+    let bad = [(KernelPin(name: good.name, size: size, sha256: String(repeating: "0", count: 64)), "SHA-256, so it was discarded"),
+               (KernelPin(name: good.name, size: size + 1, sha256: hash), "not the expected \(size + 1) bytes"),
+               (KernelPin(name: good.name, size: size - 1, sha256: hash), "not the expected \(size - 1) bytes"),
+               (KernelPin(name: "absent.bsp", size: size, sha256: hash), "status 404")]
+    try withServer(kernel.deletingLastPathComponent()) { address in
+        var store = emptyStore()
+        defer { discard(store) }
+        store.source = address
+        for (pin, reason) in bad {
+            store.small = pin
+            let outcome = cli(["fetch-data"], store: store)
+            #expect(outcome.code == 1 && outcome.out.isEmpty && outcome.err.contains(reason), "\(outcome.err)")
+            let left = try FileManager.default.contentsOfDirectory(atPath: store.folder.path)
+            #expect(left.isEmpty, "\(left)")
+        }
+        store.small = good
+        #expect(cli(["fetch-data"], store: store).out == store.path(good).path)
+        let kept = try KernelStore.sha256(store.path(good))
+        #expect(kept == hash)
+        #expect(cli(["positions", "--date", "2026-12-25"], store: store).code == 0)
     }
-    let file = try store.fetch(KernelPin(name: kernel.lastPathComponent, size: size, sha256: hash), report: { _ in })
-    #expect(try KernelStore.sha256(file) == hash)
 }
-#endif
 
 // MARK: The built program
 
