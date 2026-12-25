@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // The core entry point must load without Node: no import leaves dist, no Node or DOM global is used.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createContext, SourceTextModule } from 'node:vm';
@@ -51,4 +51,13 @@ test('the package has no runtime dependencies', () => {
   const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'));
   assert.deepEqual(Object.keys(manifest.dependencies ?? {}), []);
   assert.deepEqual(Object.keys(manifest.exports), ['.', './node']);
+});
+
+test('module resolution that ignores exports finds the same files', () => {
+  const root = new URL('../', import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+  const { '.': main, './node': node } = manifest.exports;
+  assert.deepEqual([manifest.main, manifest.types], [main.default, main.types]);
+  assert.deepEqual(manifest.typesVersions, { '*': { node: [node.types] } });
+  for (const file of [main.default, main.types, node.default, node.types]) assert.ok(existsSync(new URL(file, root)), file);
 });
