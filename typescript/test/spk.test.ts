@@ -133,7 +133,9 @@ test('explicit coverage intervals must be finite, ascending and separate', () =>
   for (const [first, second] of [[[20, 30], [0, 10]], [[0, 10], [5, 20]], [[0, 10], [10, 20]]] as [number, number][][]) {
     assert.throws(() => make(first!, second!), SPKError);
   }
-  for (const value of [null, undefined, {}, 'x', [null]]) assert.throws(() => new KernelCoverage(value as never), SPKError);
+  const holed = [{ startSeconds: 0, endSeconds: 10 }];
+  holed[2] = { startSeconds: 20, endSeconds: 30 };
+  for (const value of [null, undefined, {}, 'x', [null], new Array(1), holed]) assert.throws(() => new KernelCoverage(value as never), SPKError);
 });
 
 test('coverage beyond the calendar is reported in seconds, still as a coverage error', () => {

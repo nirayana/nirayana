@@ -32,11 +32,13 @@ export class KernelCoverage {
 
   /** Intervals must be finite, ascending and separate. */
   constructor(intervals: readonly CoverageInterval[]) {
-    const valid = Array.isArray(intervals) && intervals.length > 0 && intervals.every((item, index) =>
+    // The copy turns holes, which every() would skip, into undefined.
+    const items = Array.isArray(intervals) ? [...intervals] as CoverageInterval[] : [];
+    const valid = items.length > 0 && items.every((item, index) =>
       Number.isFinite(item?.startSeconds) && Number.isFinite(item.endSeconds) && item.startSeconds <= item.endSeconds
-      && (index === 0 || intervals[index - 1]!.endSeconds < item.startSeconds));
+      && (index === 0 || items[index - 1]!.endSeconds < item.startSeconds));
     if (!valid) throw new SPKError('coverage requires finite, ascending and separate intervals');
-    this.intervals = Object.freeze(intervals.map((interval) => Object.freeze({ ...interval })));
+    this.intervals = Object.freeze(items.map((interval) => Object.freeze({ ...interval })));
     Object.freeze(this);
   }
 
