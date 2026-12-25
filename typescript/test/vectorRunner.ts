@@ -29,7 +29,7 @@ export interface Measurement {
   readonly informational?: boolean;
 }
 
-export const INDEPENDENT = new Set(['calendar', 'delta_t', 'time', 'angles', 'sidereal_time', 'ayanamsa']);
+export const INDEPENDENT = new Set(['calendar', 'delta_t', 'angles', 'sidereal_time', 'ayanamsa']);
 
 function finite(value: unknown, name: string): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error(`${name} must be a finite number`);

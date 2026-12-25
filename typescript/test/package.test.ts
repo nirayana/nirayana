@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createContext, SourceTextModule } from 'node:vm';
+import * as library from 'nirayana';
 import { ROOT } from './fixtures.ts';
 
 const core = new URL('../dist/index.js', import.meta.url);
@@ -41,10 +42,21 @@ test('the core runs in a realm with ECMAScript globals only',
     const entry = load(core);
     await entry.link((specifier, parent) => load(new URL(specifier, parent.identifier)));
     await entry.evaluate();
-    const { Ephemeris, Instant } = entry.namespace as typeof import('nirayana');
-    const data = new Uint8Array(readFileSync(`${ROOT}tests/data/de440-test.bsp`));
-    const { longitude } = new Ephemeris(data).position('sun', Instant.fromCalendar(2026, 3, 21, 12));
-    assert.ok(longitude > 0 && longitude < 2);
+    /** Every kind of calculation, with nothing but the module's own exports. */
+    const results = ({ Ayanamsa, Ephemeris, Instant, Observer }: typeof import('nirayana')): string => {
+      const ephemeris = new Ephemeris(new Uint8Array(readFileSync(`${ROOT}tests/data/de440-test.bsp`)));
+      const at = Instant.fromCalendar(2026, 3, 21, 12);
+      const observer = new Observer(28.6, 77.2, 200);
+      const zodiac = new Ayanamsa('lahiri', { anchorMode: 'reference_j2000' });
+      return JSON.stringify([
+        ephemeris.position('sun', at), ephemeris.position('moon', at, { zodiac }),
+        at.angles({ latitude: 28.6, longitude: 77.2, zodiac }), at.siderealTime(), at.earthOrientation(),
+        ephemeris.nextRise('sun', at, observer), ephemeris.riseSetSeries('moon', at, 2, observer),
+        ephemeris.nextSolarEclipse(at), ephemeris.eclipses(at, Instant.fromCalendar(2027, 3, 21)),
+        ephemeris.coverage.description,
+      ]);
+    };
+    assert.equal(results(entry.namespace as typeof import('nirayana')), results(library));
   });
 
 test('the package has no runtime dependencies', () => {
