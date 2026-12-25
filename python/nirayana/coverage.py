@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Explicit closed TDB support intervals; no ephemeris fallback."""
 from dataclasses import dataclass
-from .calendar import JulianDate
+from .calendar import CalendarError, JulianDate
 from .spk import SPKCoverageError, InvalidSPKError
 
 
@@ -10,8 +10,11 @@ def tdb_seconds(instant):
 
 
 def date_label(seconds):
-    jd = JulianDate.from_value(2451545.0 + seconds/86400.0)
-    date = jd.to_calendar()
+    try:
+        jd = JulianDate.from_value(2451545.0 + seconds/86400.0)
+        date = jd.to_calendar()
+    except CalendarError:
+        return f'{seconds} TDB seconds'
     return f'{date.year:04d}-{date.month:02d}-{date.day:02d} {date.hour:012.9f}h TDB (JD {jd.value:.9f})'
 
 

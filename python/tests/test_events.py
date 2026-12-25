@@ -140,6 +140,13 @@ def test_coverage_retains_gaps():
     assert KernelCoverage.from_segments(segments).intervals==((5,20),(30,35))
 
 
+def test_coverage_beyond_the_calendar_is_still_a_coverage_error():
+    coverage=KernelCoverage(((1e15,2e15),))
+    assert coverage.description=='1000000000000000.0 TDB seconds through 2000000000000000.0 TDB seconds'
+    with pytest.raises(SPKCoverageError):
+        coverage.require(Instant(2451545))
+
+
 def test_event_vector_contract(eph):
     # Structural runner test uses a synthetic adapter, never a scientific key.
     class Adapter:
