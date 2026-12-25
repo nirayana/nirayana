@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ConstantDeltaT, Ephemeris, Instant } from 'nirayana';
 
@@ -22,7 +22,8 @@ export const subset = new Ephemeris(readFileSync(join(ROOT, 'tests/data/de440-te
 export function fullKernel(): Ephemeris | undefined {
   const explicit = process.env['NIRAYANA_DE440'];
   if (explicit === '') return undefined;
-  const cache = join(process.env['XDG_CACHE_HOME'] || join(homedir(), '.cache'), 'nirayana');
+  const location = process.env['XDG_CACHE_HOME'] ?? '';
+  const cache = join(isAbsolute(location) ? location : join(homedir(), '.cache'), 'nirayana');
   const candidates = [join(cache, 'de440.bsp'), join(cache, 'release', DE440.sha256, 'de440.bsp')];
   const path = explicit ?? candidates.find(existsSync);
   if (path === undefined) return undefined;

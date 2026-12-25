@@ -47,6 +47,7 @@ private func timeLine(_ label: String, _ instant: Instant, _ offset: ClockOffset
 }
 
 /// Opens --kernel, or the cached DE440s, falling back to cached full DE440 for dates DE440s lacks.
+/// Cached files are checked against their pins; a --kernel file has none and is opened as given.
 private func withEphemeris<Result>(_ arguments: Arguments, _ context: Context,
                                    _ body: (Ephemeris) throws -> Result) throws -> (Result, String) {
     func compute(_ file: URL) throws -> (Result, String) { (try body(Ephemeris(url: file)), file.path) }
@@ -55,15 +56,15 @@ private func withEphemeris<Result>(_ arguments: Arguments, _ context: Context,
         return try compute(URL(fileURLWithPath: path))
     }
     let store = context.store
-    if store.has(.small) {
-        do { return try compute(store.path(.small)) }
+    if let file = try store.verified(store.small) {
+        do { return try compute(file) }
         catch let error as SPKError where error.isCoverage {
-            guard store.has(.full) else {
+            guard store.has(store.full) else {
                 throw CLIError.outsideCoverage("\(error.description)\nFull DE440 covers 1550 to 2649; get it with: nirayana fetch-data --full")
             }
         }
     }
-    if store.has(.full) { return try compute(store.path(.full)) }
+    if let file = try store.verified(store.full) { return try compute(file) }
     throw CLIError.missingData("""
         planetary data is not installed (looked in \(store.folder.path))
         Get DE440s, 33 MB from JPL, with: nirayana fetch-data
@@ -227,7 +228,7 @@ func eclipses(_ arguments: Arguments, _ context: Context) throws -> String {
 func fetchData(_ arguments: Arguments, _ context: Context) throws -> String {
     struct Report: Encodable { let path: String, size: Int, sha256: String }
     try arguments.requireOperands([])
-    let pin: KernelPin = arguments.has("--full") ? .full : .small
-    let file = try context.store.fetch(pin, report: context.err)
+    let store = context.store, pin = arguments.has("--full") ? store.full : store.small
+    let file = try store.fetch(pin, report: context.err)
     return arguments.has("--json") ? try json(Report(path: file.path, size: pin.size, sha256: pin.sha256)) : file.path
 }

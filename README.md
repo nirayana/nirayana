@@ -118,7 +118,7 @@ verifies both its exact size and pinned SHA-256 on downloads and cache reuse:
 
 ```sh
 python3 tools/fetch_de440.py de440.bsp
-# Smaller alternative, roughly 1849–2150:
+# Smaller alternative, years 1850 to 2149:
 python3 tools/fetch_de440.py de440s.bsp
 ```
 
@@ -313,8 +313,9 @@ nirayana eclipses 2027
 Add `--json` for scripts. Errors go to standard error with exit code 1 for a
 failure, 2 for bad arguments, 3 when planetary data is missing and 4 for a date
 outside the data file. `angles` needs no data. Nothing is downloaded unless you
-run `fetch-data`, which checks the size and SHA-256 and shares its cache with
-`tools/fetch_de440.py`; `--kernel PATH` uses a file you already have.
+run `fetch-data`, which shares its cache with `tools/fetch_de440.py`. The cached
+file's size and SHA-256 are checked after download and each time a command reads
+it. `--kernel PATH` uses a file you already have, without that check.
 
 Clock times minus `--utc-offset` are read as UT1. UTC differs from UT1 by less
 than 0.9 s, and the tool applies no correction. Named ayanamsas, including

@@ -203,6 +203,16 @@ def test_fetch_failure_leaves_no_partial_files(tmp_path: Path, monkeypatch: pyte
     assert list(tmp_path.iterdir()) == []
 
 
+def test_default_cache_ignores_a_relative_location(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    assert fetch_de440.default_cache() == tmp_path / "nirayana"
+    for ignored in ("", "cache", "./cache", "../x", "~/cache"):
+        monkeypatch.setenv("XDG_CACHE_HOME", ignored)
+        assert fetch_de440.default_cache() == Path.home() / ".cache" / "nirayana"
+    monkeypatch.delenv("XDG_CACHE_HOME")
+    assert fetch_de440.default_cache() == Path.home() / ".cache" / "nirayana"
+
+
 def test_fetch_refuses_repository_cache() -> None:
     with pytest.raises(ValueError, match="outside"):
         fetch_de440.fetch(cache=ROOT / "forbidden-cache")

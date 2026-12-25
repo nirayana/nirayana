@@ -37,8 +37,9 @@ def verify(path: Path, size: int, digest: str) -> None:
 
 
 def default_cache() -> Path:
-    location = os.environ.get("XDG_CACHE_HOME")
-    return (Path(location) if location else Path.home() / ".cache") / "nirayana"
+    # A relative XDG_CACHE_HOME is invalid by its specification, and would depend on the current folder.
+    location = Path(os.environ.get("XDG_CACHE_HOME", ""))
+    return (location if location.is_absolute() else Path.home() / ".cache") / "nirayana"
 
 
 def fetch(name: str = "de440.bsp", cache: Path | None = None) -> Path:

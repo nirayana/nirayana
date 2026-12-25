@@ -23,6 +23,19 @@ private func emptyStore() -> KernelStore {
     return KernelStore(environment: ["XDG_CACHE_HOME": folder.path])
 }
 
+/// A cache holding the committed subset under both names, with pins to match.
+private func filledStore() throws -> KernelStore {
+    var store = emptyStore()
+    let size = try Data(contentsOf: kernel).count, hash = try KernelStore.sha256(kernel)
+    store.small = KernelPin(name: KernelPin.small.name, size: size, sha256: hash)
+    store.full = KernelPin(name: KernelPin.full.name, size: size, sha256: hash)
+    try FileManager.default.createDirectory(at: store.folder, withIntermediateDirectories: true)
+    for pin in [store.small, store.full] { try FileManager.default.copyItem(at: kernel, to: store.path(pin)) }
+    return store
+}
+
+private func discard(_ store: KernelStore) { try? FileManager.default.removeItem(at: store.folder.deletingLastPathComponent()) }
+
 private func cli(_ words: [String], store: KernelStore = emptyStore(), now: Date = Date(timeIntervalSince1970: 1_000_000_000)) -> Outcome {
     let out = Messages(), err = Messages()
     let code = run(words, Context(store: store, now: now, out: out.add, err: err.add))
@@ -193,11 +206,10 @@ func riseAndSetMatchTheLibrary(event: String, name: String) throws {
     let outcome = cli("positions --date 1950-01-01 --kernel \(kernel.path)")
     #expect(outcome.code == 4 && outcome.err.contains("coverage"))
 
-    // Any valid file can stand in for DE440s here; the message must point to the full file.
-    let store = emptyStore()
-    defer { try? FileManager.default.removeItem(at: store.folder.deletingLastPathComponent()) }
-    try FileManager.default.createDirectory(at: store.folder, withIntermediateDirectories: true)
-    try FileManager.default.copyItem(at: kernel, to: store.path(.small))
+    // The subset stands in for DE440s here; the message must point to the full file.
+    let store = try filledStore()
+    defer { discard(store) }
+    try FileManager.default.removeItem(at: store.path(store.full))
     #expect(cli(["positions", "--date", "2026-12-25"], store: store).code == 0)
     let outside = cli(["positions", "--date", "1950-01-01"], store: store)
     #expect(outside.code == 4 && outside.err.contains("fetch-data --full"))
@@ -209,11 +221,58 @@ func riseAndSetMatchTheLibrary(event: String, name: String) throws {
     #expect(script.contains("\"\(KernelStore.jpl.absoluteString)\""))
     #expect(KernelStore(environment: ["HOME": "/home/me"]).folder.path == "/home/me/.cache/nirayana")
     #expect(KernelStore(environment: ["HOME": "/home/me", "XDG_CACHE_HOME": "/x"]).folder.path == "/x/nirayana")
+    for ignored in ["", "cache", "./cache", "../x", "~/cache"] {
+        #expect(KernelStore(environment: ["HOME": "/home/me", "XDG_CACHE_HOME": ignored]).folder.path == "/home/me/.cache/nirayana")
+    }
+}
+
+@Test func damagedCachedFilesAreNeverUsed() throws {
+    let store = try filledStore()
+    defer { discard(store) }
+    let commands = [["positions", "--date", "2026-12-25"], ["rise", "sun", "--lat", "1", "--lon", "1", "--date", "2026-12-25"],
+                    ["eclipses", "2027"], ["fetch-data"]]
+    for command in commands { #expect(cli(command, store: store).code == 0) }
+
+    // Flip one low bit of a coefficient: the file keeps its size and still opens as a valid kernel.
+    func damage(_ pin: KernelPin) throws {
+        var bytes = try Data(contentsOf: kernel)
+        bytes[bytes.count / 2 / 8 * 8] ^= 1
+        try bytes.write(to: store.path(pin))
+        _ = try Ephemeris(url: store.path(pin))
+    }
+    func refused(_ command: [String], _ pin: KernelPin) {
+        let outcome = cli(command, store: store)
+        #expect(outcome.code == 1 && outcome.out.isEmpty)
+        #expect(outcome.err.contains(store.path(pin).path) && outcome.err.contains("SHA-256"))
+    }
+    // A good full file does not hide a bad small one.
+    try damage(store.small)
+    for command in commands { refused(command, store.small) }
+
+    // The full file is read alone, or for dates the small one lacks.
+    try damage(store.full)
+    try FileManager.default.removeItem(at: store.path(store.small))
+    refused(commands[0], store.full)
+    try FileManager.default.copyItem(at: kernel, to: store.path(store.small))
+    #expect(cli(commands[0], store: store).code == 0)
+    refused(["positions", "--date", "1950-01-01"], store.full)
+
+    try Data("short".utf8).write(to: store.path(store.small))
+    #expect(cli(commands[0], store: store).err.contains("5 bytes"))
+}
+
+@Test func cachedFilesMayBeLinks() throws {
+    let store = try filledStore()
+    defer { discard(store) }
+    try FileManager.default.removeItem(at: store.path(store.small))
+    try FileManager.default.createSymbolicLink(at: store.path(store.small), withDestinationURL: store.path(store.full))
+    #expect(cli(["positions", "--date", "2026-12-25"], store: store).code == 0)
+    #expect(cli(["fetch-data"], store: store).code == 0)
 }
 
 @Test func cachedFilesAreVerifiedAndNeverOverwritten() throws {
     let store = emptyStore()
-    defer { try? FileManager.default.removeItem(at: store.folder.deletingLastPathComponent()) }
+    defer { discard(store) }
     try FileManager.default.createDirectory(at: store.folder, withIntermediateDirectories: true)
     try Data("bad".utf8).write(to: store.path(.small))
     let outcome = cli(["fetch-data"], store: store)
@@ -232,7 +291,7 @@ func riseAndSetMatchTheLibrary(event: String, name: String) throws {
 #if os(macOS)  // Foundation on Linux cannot download file: URLs.
 @Test func downloadsAreVerifiedBeforeTheyAreKept() throws {
     var store = emptyStore()
-    defer { try? FileManager.default.removeItem(at: store.folder.deletingLastPathComponent()) }
+    defer { discard(store) }
     store.source = kernel.deletingLastPathComponent()
     let size = try Data(contentsOf: kernel).count, hash = try KernelStore.sha256(kernel)
     #expect(try KernelStore.systemSHA256(kernel) == hash)

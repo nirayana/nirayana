@@ -22,11 +22,13 @@ struct KernelStore: Sendable {
     static let jpl = URL(string: "https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/")!
     let folder: URL
     var source = KernelStore.jpl
+    var small = KernelPin.small, full = KernelPin.full
 
     /// The cache used by tools/fetch_de440.py: $XDG_CACHE_HOME/nirayana, else ~/.cache/nirayana.
+    /// A relative XDG_CACHE_HOME is ignored, as its specification requires; it would depend on the current folder.
     init(environment: [String: String]) {
         let base: URL
-        if let xdg = environment["XDG_CACHE_HOME"], !xdg.isEmpty { base = URL(fileURLWithPath: xdg) }
+        if let xdg = environment["XDG_CACHE_HOME"], xdg.hasPrefix("/") { base = URL(fileURLWithPath: xdg) }
         else {
             let home = environment["HOME"].map { URL(fileURLWithPath: $0) } ?? FileManager.default.homeDirectoryForCurrentUser
             base = home.appendingPathComponent(".cache")
@@ -37,13 +39,19 @@ struct KernelStore: Sendable {
     func path(_ pin: KernelPin) -> URL { folder.appendingPathComponent(pin.name) }
     func has(_ pin: KernelPin) -> Bool { FileManager.default.fileExists(atPath: path(pin).path) }
 
+    /// The path of a cached file, or nil if absent. Checked on every use: a damaged coefficient still reads as a number.
+    func verified(_ pin: KernelPin) throws -> URL? {
+        guard has(pin) else { return nil }
+        try KernelStore.verify(path(pin), pin)
+        return path(pin)
+    }
+
     /// Return a verified cached file, downloading it first if absent. A bad cached file is never overwritten.
     func fetch(_ pin: KernelPin, report: @escaping @Sendable (String) -> Void) throws -> URL {
         let destination = path(pin)
-        if has(pin) {
-            try KernelStore.verify(destination, pin)
+        if let file = try verified(pin) {
             report("Already downloaded and verified.")
-            return destination
+            return file
         }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let partial = folder.appendingPathComponent(".\(pin.name).\(UUID().uuidString).part")
@@ -58,7 +66,9 @@ struct KernelStore: Sendable {
     }
 
     static func verify(_ file: URL, _ pin: KernelPin) throws {
-        let size = try FileManager.default.attributesOfItem(atPath: file.path)[.size] as? Int ?? -1
+        // The attributes of a link describe the link, not the file it names.
+        let target = file.resolvingSymlinksInPath().path
+        let size = try FileManager.default.attributesOfItem(atPath: target)[.size] as? Int ?? -1
         guard size == pin.size else {
             throw CLIError(code: 1, message: "\(file.path) has \(size) bytes, expected \(pin.size); remove it and try again")
         }

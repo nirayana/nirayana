@@ -587,6 +587,6 @@ adds no astronomical equation, coefficient or expected value.
 | Source | Origin and purpose |
 | --- | --- |
 | `Arguments.swift`, `Commands.swift`, `Output.swift`, `NirayanaCommand.swift` | Original parsing, formatting and exit codes over the public library API. The statement that UTC and UT1 differ by less than 0.9 s follows IERS Conventions (2010). |
-| `KernelStore.swift` | JPL URL, exact sizes, SHA-256 pins and cache path are copied from this repository's `tools/fetch_de440.py`; a test compares the two. Hashing uses the platform's CryptoKit, or the system `sha256sum` where CryptoKit is absent. No new package dependency. |
+| `KernelStore.swift` | JPL URL, exact sizes, SHA-256 pins and cache path are copied from this repository's `tools/fetch_de440.py`; a test compares the two. Hashing uses the platform's CryptoKit, or the system `sha256sum` where CryptoKit is absent. Ignoring a relative `XDG_CACHE_HOME` follows the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/). No new package dependency. |
 | `Tests/NirayanaCLITests/` | Original tests. Numbers are compared with direct library calls on the committed test subset, so they check the tool's wiring and are not accuracy evidence. |
 | `packaging/homebrew/nirayana.rb` | Original draft formula following Homebrew's published formula documentation. |

@@ -109,7 +109,8 @@ private let commands: [String: Command] = [
         Usage: nirayana fetch-data [--full] [--json]
 
         Downloads JPL planetary data, checks its size and SHA-256, and prints its path.
-        Files go in $XDG_CACHE_HOME/nirayana, or ~/.cache/nirayana.
+        Files go in $XDG_CACHE_HOME/nirayana, or ~/.cache/nirayana. Other commands
+        repeat the check each time they read one.
 
         Default: DE440s, 33 MB, years 1850 to 2149.
           --full               DE440, 120 MB, years 1550 to 2649

@@ -3,7 +3,8 @@
 ## 1.2.0
 
 - Adds a pure TypeScript package in `typescript/`, for Node and browsers, with the same defaults and no runtime dependencies. See docs/TYPESCRIPT.md.
-- Adds the `nirayana` command-line tool: positions, angles, rise and set, eclipses and a verified JPL data download. It only calls the existing Swift API.
+- Adds the `nirayana` command-line tool: positions, angles, rise and set, eclipses and a JPL data download. It only calls the existing Swift API, and checks the downloaded file's SHA-256 each time it reads it.
+- `tools/fetch_de440.py` now ignores a relative `XDG_CACHE_HOME`, as the command-line tool does.
 - The Swift and Python libraries compute exactly what 1.1.2 computes.
 
 ## 1.1.2
