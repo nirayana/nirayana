@@ -1,5 +1,7 @@
 # Changelog
 
+1.2.0 is the first public release. Earlier versions were development milestones, and their tags are not in this repository.
+
 ## 1.2.0
 
 - Adds a pure TypeScript package in `typescript/`, for Node and browsers, with the same defaults and no runtime dependencies. See docs/TYPESCRIPT.md.
@@ -7,11 +9,11 @@
 - Supports the current Python releases, 3.11 to 3.15, and the latest Node LTS releases, 22, 24 and 26. Python 3.10 no longer receives updates and is no longer supported.
 - Python coverage errors give a limit outside the calendar's range in TDB seconds instead of raising `CalendarError`, as Swift does.
 - `tools/fetch_de440.py` now ignores a relative `XDG_CACHE_HOME`, as the command-line tool does.
-- The Swift and Python libraries compute exactly what 1.1.2 computes.
+- Swift and Python results are unchanged from 1.1.2.
 
-## 1.1.2
+## 1.1.2 — prepared, not published
 
-- First public source release from the reviewed snapshot.
+- Prepares the source release from the reviewed snapshot.
 - Includes the public validation set. External comparison files pending redistribution clearance are excluded.
 - Corrects default future ΔT, which rose 1.3 s per year from the last observation (2026-04-01) although the observed value is nearly flat. The new default, `match_value_and_rate` / `matchValueAndRate`, continues the observed rate and returns slowly to the published parabola. This lowers default ΔT by about 1 s at the start of 2027 and 4.6 s in 2030, so UT1-based results after the last observation change. Pass `match_endpoint` / `matchEndpoint` for the previous values.
 - Fixes an endless loop in Swift and Python eclipse searches for some fractional `scan_step_days` / `scanStepDays` values. Results for the default two-day step are unchanged.

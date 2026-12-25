@@ -2,7 +2,7 @@
 
 **Build with the sky.** An MIT-licensed sidereal ephemeris for Swift, Python and TypeScript, using NASA JPL DE440 for planetary positions.
 
-[![Try the demos](docs/showcase/demos.svg)](https://nirayana.org/#built-with)
+[![Try the demos](docs/showcase/demos.svg)](https://nirayana.org/#look)
 [![Quickstart](docs/showcase/quickstart.svg)](#install)
 [![Validation](docs/showcase/validation.svg)](docs/RELEASE-GATE.md)
 
@@ -19,7 +19,7 @@ What would you build? Try an anniversary sky postcard, opt-in chart prompts for 
 
 ## What the library does
 
-Swift and Python provide
+Swift, Python and TypeScript provide
 planetary positions, explicit ayanamsa anchors, calendars and time scales,
 sidereal time, chart angles, Sun/Moon rise and set, and global solar/lunar
 eclipse searches.
