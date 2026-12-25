@@ -27,8 +27,5 @@ test = ["pytest>=8"]
 where = ["."]
 include = ["nirayana*"]
 
-[tool.setuptools.package-data]
-nirayana = ["data/*.json", "data/*.csv", "data/*.txt"]
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
