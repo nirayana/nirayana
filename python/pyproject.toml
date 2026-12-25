@@ -8,7 +8,7 @@ name = "nirayana"
 version = "1.2.0"
 description = "Sidereal ephemeris for Python on NASA JPL DE440: positions, rise and set, eclipses, calendars and chart angles."
 keywords = ["ephemeris", "astronomy", "sidereal", "DE440", "JPL", "eclipse", "ayanamsa", "panchang"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "NOTICE"]
 readme = "README.md"

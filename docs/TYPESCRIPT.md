@@ -2,7 +2,8 @@
 
 `typescript/` is a pure TypeScript port of the Swift and Python library. It has no
 runtime dependencies and uses no WebAssembly. Install it
-with `npm install nirayana`. The Node LTS releases, 22, 24 and 26, run it and the tests.
+with `npm install nirayana`. The latest Node LTS releases, 22, 24 and 26, run it and
+the tests.
 
 ## Use
 

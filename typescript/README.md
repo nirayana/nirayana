@@ -6,8 +6,8 @@ Python.
 
 It covers planetary positions, calendars and time scales, explicit ayanamsa
 anchors, sidereal time, chart angles, Sun and Moon rise and set, and global
-solar and lunar eclipse searches. It runs in browsers and in the Node
-LTS releases, 22, 24 and 26, with no dependencies.
+solar and lunar eclipse searches. It runs in browsers and in the latest
+Node LTS releases, 22, 24 and 26, with no dependencies.
 
 ## Install
 

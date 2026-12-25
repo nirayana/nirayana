@@ -4,7 +4,7 @@
 
 - Adds a pure TypeScript package in `typescript/`, for Node and browsers, with the same defaults and no runtime dependencies. See docs/TYPESCRIPT.md.
 - Adds the `nirayana` command-line tool: positions, angles, rise and set, eclipses and a JPL data download. It only calls the existing Swift API, and checks the downloaded file's SHA-256 each time it reads it.
-- Supports the current Python releases, 3.11 to 3.15, and Node LTS releases, 22, 24 and 26.
+- Supports the current Python releases, 3.11 to 3.15, and the latest Node LTS releases, 22, 24 and 26. Python 3.10 no longer receives updates and is no longer supported.
 - Python coverage errors give a limit outside the calendar's range in TDB seconds instead of raising `CalendarError`, as Swift does.
 - `tools/fetch_de440.py` now ignores a relative `XDG_CACHE_HOME`, as the command-line tool does.
 - The Swift and Python libraries compute exactly what 1.1.2 computes.

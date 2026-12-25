@@ -100,8 +100,8 @@ pip install nirayana
 Python uses NumPy and pyerfa 2.0.1.5 (ERFA 2.0.1). Swift vendors the matching
 ERFA routines and headers under their BSD-3-Clause licence.
 
-TypeScript runs in browsers and in the Node LTS releases, 22, 24 and 26, with no
-dependencies:
+TypeScript runs in browsers and in the latest Node LTS releases, 22, 24 and 26,
+with no dependencies:
 
 ```sh
 npm install nirayana
