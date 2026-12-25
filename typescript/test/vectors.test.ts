@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-// One test per shared vector file. An absent file or uncovered row is a visible skip.
+// One test per shared vector file. A withheld file, or a row outside the committed subset, is a visible skip.
+// A file missing from disk but not the manifest fails, and so does any row that full DE440 leaves out.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -26,8 +27,7 @@ interface Entry {
   readonly profile: string;
 }
 
-const manifestPath = join(VECTORS, 'manifest.json');
-const manifest: Entry[] = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')).files : [];
+const manifest: Entry[] = JSON.parse(readFileSync(join(VECTORS, 'manifest.json'), 'utf8')).files;
 const full = fullKernel();
 const ephemeris = full ?? subset;
 
@@ -44,13 +44,17 @@ function summarize(items: readonly Measurement[]): string[] {
   });
 }
 
-test('every vector file on disk is listed and registered', () => {
-  const present = existsSync(VECTORS) ? readdirSync(VECTORS).filter((name) => name.endsWith('.jsonl')) : [];
+test('the manifest, the disk and this test list the same vector files', () => {
+  const present = readdirSync(VECTORS).filter((name) => name.endsWith('.jsonl'));
+  assert.ok(manifest.length > 0, 'the manifest is empty');
   for (const name of present) {
     assert.ok(FILES.includes(name), `${name} is not listed in this test`);
     assert.ok(manifest.some((entry) => entry.name === name), `${name} is not in the manifest`);
   }
-  for (const { name } of manifest) assert.ok(FILES.includes(name), `${name} is not listed in this test`);
+  for (const { name } of manifest) {
+    assert.ok(FILES.includes(name), `${name} is not listed in this test`);
+    assert.ok(present.includes(name), `${name} is in the manifest but missing from disk`);
+  }
 });
 
 test('the runner rejects perturbed expectations and unknown functions', () => {
@@ -74,7 +78,7 @@ test('the runner rejects perturbed expectations and unknown functions', () => {
 for (const name of FILES) {
   const path = join(VECTORS, name);
   const entry = manifest.find((item) => item.name === name);
-  test(`vectors: ${name}`, { skip: !existsSync(path) && `NOT RUN: ${name} is absent (${entry?.rows ?? 'unknown'} rows)` }, async (t) => {
+  test(`vectors: ${name}`, { skip: !entry && !existsSync(path) && `NOT RUN: ${name} is withheld` }, async (t) => {
     assert.ok(entry, `${name} is not in the manifest`);
     const raw = readFileSync(path);
     assert.equal(createHash('sha256').update(raw).digest('hex'), entry.sha256, 'vector file hash');
@@ -83,6 +87,7 @@ for (const name of FILES) {
     assert.equal(rows.length, entry.rows, 'vector row count');
     const selected = rows.filter((row) => covered(row, ephemeris));
     const omitted = rows.length - selected.length;
+    if (full) assert.equal(omitted, 0, 'full DE440 must cover every row');
 
     await t.test(`${selected.length} of ${rows.length} rows evaluated`,
       { skip: selected.length === 0 && 'NOT RUN: no row is covered by this kernel' }, (t) => {

@@ -87,8 +87,9 @@ npm test
 
 - `test/vectors.test.ts` runs every file in `tests/vectors/` with the tolerances
   and profiles of [RELEASE-GATE.md](RELEASE-GATE.md), and prints passed, failed
-  and not-run counts for each. An absent file, or a row the kernel does not
-  cover, is reported as skipped and never as passed.
+  and not-run counts for each. A file withheld from the manifest, or a row outside
+  the committed subset, is reported as skipped and never as passed. A missing file
+  that the manifest lists, or a row left out with full DE440, is a failure.
 - Full DE440 comes from `NIRAYANA_DE440` or the cache in KERNELS.md, after a size
   and SHA-256 check. Otherwise, or with `NIRAYANA_DE440=` set empty, the tests
   use the committed 1990–2030 subset. Nothing is downloaded. CI uses the subset
@@ -97,6 +98,8 @@ npm test
   rate, follows the specified rule and closes on the parabola. These are structural
   checks, not evidence of future accuracy.
 - `test/options.test.ts` checks that input which cannot be honoured fails.
+- `test/node.test.ts` checks both `nirayana/node` loaders with paths, URLs, missing
+  files and files that are not SPK.
 - `test/erfa.test.ts` compares every coefficient table with `Sources/CERFA`.
 - `test/package.test.ts` runs the core in a realm without Node or browser globals.
 - `bench/typescript_parity.py` compares the port with Python, and each translated
