@@ -18,7 +18,7 @@ let package = Package(
         .executableTarget(name: "NirayanaCLI", dependencies: ["Nirayana"]),
         .testTarget(name: "NirayanaCLITests", dependencies: ["NirayanaCLI"]),
         .executableTarget(name: "NirayanaProbe", dependencies: ["Nirayana"],
-                          path: "bench", exclude: ["run.py", "m2.py", "m3.py", "m4.py", "m5.py", "release.py", "adoption.py", "adoption_parity.py", "latitude.py"], sources: ["Probe.swift", "AngleProbe.swift", "EventProbe.swift", "EclipseProbe.swift", "ReleaseProbe.swift", "AdoptionProbe.swift", "LatitudeProbe.swift"]),
+                          path: "bench", exclude: ["run.py", "m2.py", "m3.py", "m4.py", "m5.py", "release.py", "adoption.py", "adoption_parity.py", "latitude.py", "typescript_parity.py"], sources: ["Probe.swift", "AngleProbe.swift", "EventProbe.swift", "EclipseProbe.swift", "ReleaseProbe.swift", "AdoptionProbe.swift", "LatitudeProbe.swift"]),
     ],
     swiftLanguageModes: [.v6]
 )
