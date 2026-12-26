@@ -1,8 +1,8 @@
 # Adopting Nirayana
 
-Released **1.1.0** includes the orientation accessor, longer eclipse windows
+The **1.1.0** development milestone includes the orientation accessor, longer eclipse windows
 and predictive solar batch; cusps and event altitude were already in 1.0.0.
-The **1.1.1 candidate** replaces the fixed latitude cutoff with daily geometric
+The **1.1.1** milestone replaces the fixed latitude cutoff with daily geometric
 conditioning. See [the latitude report](LATITUDE-REPORT.md) for timings and audits.
 
 Nirayana exposes explicit physical and time conventions. Start with the

@@ -24,14 +24,14 @@
 - Retains the original careful search wherever a prediction is uncertain, with unchanged physical geometry, scalar outputs, tolerances and four event statuses.
 - Records three-city benchmarks, a 55–70-degree latitude series, annual status/root audits and unchanged external-key/canon comparisons.
 
-## 1.1.0 — released by the maintainer
+## 1.1.0 — development milestone
 
 - Reduces the paired ordinary-latitude annual solar rise/set batch from 666.4 ms to 40.94 ms on release Swift / Apple M4 Max through fully refined predicted roots; keeps scalar published outputs and polar/grazing/lunar scans unchanged. The explicit scan strategy remains available.
 - Adds kernel-independent mean/true obliquity and longitude/obliquity nutation accessors; accepts eclipse windows longer than 370 days within coverage.
 - Documents the already-public whole-sign cusps and event altitude API, reserved vector model field, migration semantics and measured integration results.
 - Closes the old position-throughput goal as measured rather than met, based on the real adoption workload; no position optimization or additional celestial scope.
 
-## 1.0.0 — released by the maintainer
+## 1.0.0 — development milestone
 
 ### M6 — release readiness
 

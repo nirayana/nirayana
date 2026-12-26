@@ -1,3 +1,5 @@
 # SPDX-License-Identifier: MIT
 # Preserve the published snapshots byte for byte, including original whitespace.
 tests/data/canon/*.html -text -whitespace
+# The release manifest hashes these vectors as checked out.
+tests/vectors/*.jsonl text eol=lf

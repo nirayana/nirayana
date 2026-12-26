@@ -498,7 +498,7 @@ def load_vectors(paths: list[Path], *, default_validation_set: str | None = None
         raise ValueError("unsupported default validation set")
     rows = []
     for path in paths:
-        for line in path.read_text().splitlines():
+        for line in path.read_text(encoding='utf-8').splitlines():
             if line.strip():
                 row = json.loads(line)
                 if not isinstance(row, dict):

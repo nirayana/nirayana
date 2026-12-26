@@ -25,7 +25,7 @@ PROFILES = {'standard', 'rates', 'analytic', 'heliocentric', 'longitude', 'refra
 
 
 def inventory(directory: Path, manifest: Path) -> list[tuple[dict, list[dict]]]:
-    entries = json.loads(manifest.read_text())['files']
+    entries = json.loads(manifest.read_text(encoding='utf-8'))['files']
     names = [entry['name'] for entry in entries]
     if len(names) != len(set(names)) or any(Path(name).name != name for name in names):
         raise ValueError('duplicate or unsafe vector manifest name')
@@ -166,7 +166,7 @@ def run(args) -> tuple[str, bool]:
     try:
         if args.tier == 'pr':
             kernel = ROOT / 'tests/data/de440-test.bsp'
-            pin = json.loads(args.manifest.read_text())['pr_kernel']
+            pin = json.loads(args.manifest.read_text(encoding='utf-8'))['pr_kernel']
             verify(kernel, pin['bytes'], pin['sha256'])
         else:
             name = args.kernel_name
@@ -240,13 +240,16 @@ def main():
         report, passed = run(args)
     except Exception as error:
         try:
-            count = sum(item['rows'] for item in json.loads(args.manifest.read_text())['files'])
+            count = sum(item['rows'] for item in json.loads(args.manifest.read_text(encoding='utf-8'))['files'])
         except Exception:
             count = 'unknown (manifest unreadable)'
         report, passed = f'FAIL: {error}\nRows skipped/not completed: {count}. No partial pass.\n', False
+    # Keep console output usable even when redirected to a legacy code page.
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='backslashreplace')
     print(report)
     if args.report:
-        args.report.write_text(report)
+        args.report.write_text(report, encoding='utf-8')
     raise SystemExit(0 if passed else 1)
 
 
