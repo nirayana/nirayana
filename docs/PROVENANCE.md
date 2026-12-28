@@ -1,16 +1,91 @@
 # Provenance
 
-The historical validation counts include 12 comparison files outside the public release.
+This document records both the current public validation corpus and historical
+work with a larger, non-public comparison suite. Historical results are not
+claims that every underlying test vector can be downloaded from this repository.
 
 ## Maintainer-supplied ayanamsa compatibility anchors
 
-The five anchors and their source, precision and validation limitations are
-recorded in [AYANAMSA-ANCHORS.md](AYANAMSA-ANCHORS.md). Their required provenance
-is **fitted to a reference implementation at J2000, not published**. They are
-opt-in compatibility values, not independently derived historical definitions.
-The local Swift and Python reruns reproduce zero failures on all 230 keys,
-with maximum error 0.0010049504908238305 arcsec. This is consistent with the
-validation team’s rounded report of 0.001 arcsec. No external source code was consulted or used.
+**The reference implementation is Swiss Ephemeris 2.10.03**, reading
+JPL-derived data files as an external black box. The maintainer supplied five
+exact binary64 epoch anchors, including Lahiri, at JD 2451545.0 TT (J2000),
+mean of date without nutation. Nirayana's `reference_j2000` mode adopts these
+numerical values and propagates them using the project's independently
+implemented epoch-anchor model and pinned ERFA IAU 2006 precession.
+The five constants are compatibility fits; their provenance label remains
+**fitted to a reference implementation at J2000, not published**. In
+particular, Lahiri is not independently derived
+from the Indian Calendar Reform Committee's 1955 report. The exact constants,
+source and conventions are in [AYANAMSA-ANCHORS.md](AYANAMSA-ANCHORS.md).
+
+Swiss Ephemeris source, ports and wrappers were not consulted or used in the
+implementation. Numerical black-box comparison is distinct from incorporating
+a reference implementation or using its code as a dependency. Nirayana has no
+affiliation with the reference's authors or providers. Historical local
+Swift and Python reruns reproduced zero failures on all 230 supplied ayanamsa
+keys, with maximum error 0.0010049504908238305 arcsec. This is consistent with
+the validation team's rounded report of 0.001 arcsec. Those keys are part of
+the withheld numerical corpus described below, so that particular 230-row
+result is not independently reproducible from the public checkout alone.
+
+## Public validation versus withheld comparison files
+
+The public source contains **10 files / 2,807 rows** in the
+[hash-pinned manifest](../tests/vectors/manifest.json). The historical
+[M6 full-kernel run](M6-VALIDATION.md) used **22 files / 7,786 rows**;
+the difference is 12 externally supplied numerical comparison files with
+4,979 rows. These are comparison inputs and expected numerical outputs, not
+source code from the reference implementation. The 12 files are withheld
+pending redistribution clearance, even though they were authorized for use
+in the original local validation. Authorization to run a comparison does
+not establish permission to redistribute its raw input bytes. No
+redistribution licence is asserted for the omitted files. Their names,
+row counts and previously recorded SHA-256 hashes follow; the hashes and
+the historical reports identify the evidence but cannot replace the raw
+bytes. They are not inputs to the public release gate.
+
+| Withheld comparison file | Rows | SHA-256 recorded in provenance |
+| --- | ---: | --- |
+| `m1-calendar-reference.jsonl` | 78 | `1a1992c376d2293a074737fa1444891cae16c26a2f0057c4d9625fe7ea0d948b` |
+| `m1-delta-t-reference.jsonl` | 31 | `57f7188d88cc6cea394d0ff30181befd6f6146fc0badfc1af27a6af313315944` |
+| `m2-ayanamsa-reference.jsonl` | 230 | `ef0c950a0112258af088d1c93a4aa6d7d2b3e431fa76fb1950f12fcd95546e62` |
+| `m2-positions-reference.jsonl` | 1,152 | `2b61863dabc462a4169a0b5c2886bd827d921a8722ea16c8960b51c39be6dbd0` |
+| `m2-positions-parity.jsonl` | 1,152 | `c298461351de75921ed663cf7a4782612d9417e943c423a9f1e106aa0a24a635` |
+| `m2-pipeline-reference.jsonl` | 420 | `75382d3c984cd985bcb065057e505a88a498bac3c3960ff1c323ba6066933947` |
+| `m3-angles-reference.jsonl` | 760 | `66c231ed811fb96be98a43580000e0368a691a3d17715659a50bdedf9a979e08` |
+| `m3-sidereal-positions-reference.jsonl` | 384 | `cb0fe28ea5f0b70fdac402417fe2f647f1d09121a073c31eb13cde6018a110dd` |
+| `m4-events-reference.jsonl` | 348 | `21167a9334b9d6787d60b8b42bbef2af515a6579a6008c97313f8b32e01f1507` |
+| `m4-ayanamsas-reference.jsonl` | 96 | `f72e8d342191bbbe67cd335229b30a022d1c51922f5c2f2f4d9b4cc4d75b2988` |
+| `m5-solar-reference.jsonl` | 328 combined with lunar | `0c87e14c65bffeb21c8d0638fbfb88f094d58d7200fdd5829938a8c0db368ce4` |
+| `m5-lunar-reference.jsonl` | included in combined count | `8153cb66588f142006540c254c9b841bacdb17d620e41cfc3aad509fbfdc07dd` |
+
+The externally supplied `m3-sidereal-time-reference.jsonl` is **not** one of
+the 12 omitted files: all 256 rows are present in the public manifest.
+The remaining historical evidence and comparison profiles are documented
+in [AYANAMSA-ANCHORS.md](AYANAMSA-ANCHORS.md),
+[M3-FOLLOWUP.md](M3-FOLLOWUP.md), [M4-FOLLOWUP.md](M4-FOLLOWUP.md),
+[M5-REFERENCE.md](M5-REFERENCE.md), [M6-VALIDATION.md](M6-VALIDATION.md) and
+the later sections of this document.
+
+Anyone can run the current public gate without Swiss Ephemeris. With the
+test dependencies installed and the pinned full JPL DE440 kernel available
+(the tool can fetch and verify it):
+
+```sh
+python3 -m pip install './python[test]'
+python3 tools/release_gate.py --kernel-name de440.bsp
+python3 tools/check_clean.py
+```
+
+The complete public run must execute all 2,807 manifest rows; the PR tier
+is explicitly a limited logic check, not a complete release gate. Tests that
+need the 12 omitted files are skipped in the public Swift/Python suites;
+historical parity scripts requiring them are excluded from public CI.
+See [RELEASE-GATE.md](RELEASE-GATE.md) for the reproducibility contract and
+[ACCURACY.md](ACCURACY.md) for distinctions between astronomical accuracy,
+compatibility comparisons and informational parity. The public JPL Horizons
+position validation (665 rows) does not depend on the withheld comparison
+files.
 
 ## M2 external validation follow-up
 
@@ -40,8 +115,11 @@ Batch tests and benchmarks check reuse and equivalence; they introduce no new
 astronomical coefficients or external scientific expected values.
 
 All first-party code is newly written under MIT from the public specifications
-listed in SPEC.md. Committed scientific keys come from the recorded JPL
-sources and the four hash-verified maintainer-supplied external M2 files; validation-team reports are attributed separately below.
+listed in SPEC.md. The historical scientific key corpus includes recorded JPL sources and four
+hash-verified maintainer-supplied external M2 files. The four M2 files are
+withheld from the public release as described above; current public inputs are
+identified by the manifest. Validation-team reports are attributed separately
+below.
 The source inventory below and linked component inventories cover M1.
 
 | Path | Origin / public reference |
