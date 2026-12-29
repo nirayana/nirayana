@@ -94,7 +94,7 @@ An AI on its own guesses where the planets were. With Nirayana it can look them 
 
 nirayana.org has [a prompt that sets it up for you](https://nirayana.org/).
 
-**For agents:** see the machine-readable [llms.txt](https://nirayana.org/llms.txt) for the published entry points.
+**For agents:** open [Agent mode](https://nirayana.org/agents/) for the readable reference, or use the machine-readable [llms.txt](https://nirayana.org/llms.txt) index.
 
 ## What it can do
 
