@@ -668,3 +668,16 @@ adds no astronomical equation, coefficient or expected value.
 | `KernelStore.swift` | JPL URL, exact sizes, SHA-256 pins and cache path are copied from this repository's `tools/fetch_de440.py`; a test compares the two. Hashing uses the platform's CryptoKit, or the system `sha256sum` where CryptoKit is absent. Ignoring a relative `XDG_CACHE_HOME` follows the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/). No new package dependency. |
 | `Tests/NirayanaCLITests/` | Original tests. Numbers are compared with direct library calls on the committed test subset, so they check the tool's wiring and are not accuracy evidence. |
 | `packaging/homebrew/nirayana.rb` | Original draft formula following Homebrew's published formula documentation. |
+
+## Optional Skyfield implementation comparison
+
+`tools/compare_skyfield.py` is original MIT comparison plumbing calling the
+published Nirayana 1.2.0 Python API and the permitted MIT-licensed Skyfield
+1.53 / jplephem 2.24 APIs against the same pinned JPL DE440s data file. See
+[the experiment](SKYFIELD-COMPARISON.md) for the API references, exact
+isolated dependency versions and licences, data hash, finite inputs,
+conventions and observed residuals. No reference implementation source,
+third-party code, or withheld comparison file was used or reproduced. This
+is implementation-agreement evidence only, not independent astronomical
+truth or an addition to release-gate accuracy keys. No runtime dependency,
+package, kernel, historical vector, or release-gate configuration changed.

@@ -127,6 +127,8 @@ It has **no asteroids, no fixed stars, and one house system** (whole sign). It g
 
 These describe our published checks, not every possible date and setting. [The full table, what the claims mean, and how fast it runs](docs/ACCURACY.md). To run the checks yourself, see [the release gate](docs/RELEASE-GATE.md).
 
+A separate [Skyfield comparison](docs/SKYFIELD-COMPARISON.md) checks implementation agreement on a shared DE440s kernel using matched geometric and astrometric conventions.
+
 ## Built with Nirayana
 
 | Astral Journey | Your Sky |
