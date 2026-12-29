@@ -6,6 +6,8 @@
 [![Quickstart](docs/showcase/quickstart.svg)](#install)
 [![Validation](docs/showcase/validation.svg)](#accuracy-and-validation)
 
+**Packages:** [Homebrew](https://github.com/nirayana/homebrew-tap) · [PyPI](https://pypi.org/project/nirayana/) · [npm](https://www.npmjs.com/package/nirayana) · [Swift Package Index](https://swiftpackageindex.com/nirayana/nirayana)
+
 - **Accurate.** In our published checks against JPL Horizons, the largest planet and Moon longitude difference was 0.023″.
 - **The same everywhere.** Three languages and a command line, checked against each other.
 - **Yours.** It runs on your own machine, needs no account, and never swaps in a rougher answer without telling you.
@@ -92,6 +94,8 @@ An AI on its own guesses where the planets were. With Nirayana it can look them 
 
 nirayana.org has [a prompt that sets it up for you](https://nirayana.org/).
 
+**For agents:** see the machine-readable [llms.txt](https://nirayana.org/llms.txt) for the published entry points.
+
 ## What it can do
 
 - Positions and speeds of the Sun, Moon, planets and Rahu, the lunar node (Ketu is always opposite)
@@ -108,7 +112,7 @@ It has **no asteroids, no fixed stars, and one house system** (whole sign). It g
 ## Good to know
 
 - **Times are UT1, not UTC.** They differ by less than 0.9 seconds. Convert local clock times first.
-- **Lahiri is a fitted value.** The built-in anchors, Lahiri included, match a reference implementation at J2000. They are not published definitions, and the library says so. You can [supply your own](docs/AYANAMSA-ANCHORS.md).
+- **Lahiri is a fitted value.** The built-in compatibility anchors, Lahiri included, are fitted to Swiss Ephemeris 2.10.03 at J2000. They are not independently derived published definitions. See the [provenance](docs/PROVENANCE.md), or [supply your own anchors](docs/AYANAMSA-ANCHORS.md).
 - **A date outside the data file is an error,** never an estimate.
 
 ## Accuracy and validation
