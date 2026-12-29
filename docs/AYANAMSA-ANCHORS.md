@@ -20,12 +20,20 @@ sexagesimal sanity-check figures. The values round-trip as binary64 and match
 the constants embedded in the supplied keys. Inspection confirms exactly one
 distinct `(epoch_jd, epoch_degrees)` pair per name across all 230 ayanamsa rows.
 
-The validation team reports a maximum 0.001 arcsec difference and zero failures
-over 230 keys from 1850–2145 using its full fitted values. It identifies the
-file as `m2-ayanamsa-reference.jsonl`. The four files below were read only from
-the maintainer-authorized vectors directory, copied byte-for-byte into
-`tests/vectors/`, and verified against the supplied complete SHA-256 digests.
-No other part of the external repository was read.
+The historical validation report recorded a maximum 0.001 arcsec difference
+and zero failures over 230 keys from 1850–2145 using its full fitted values.
+It identified the file as `m2-ayanamsa-reference.jsonl`. In the original
+maintainer-authorized local validation, the four files below were read only
+from the supplied vectors directory and verified byte-for-byte against their
+recorded SHA-256 digests. No other part of the external repository was read.
+
+**Public release status:** these four files are among the 12 numerical
+comparison files withheld pending redistribution clearance. They are not
+present in the public `tests/vectors/` directory, are not inputs to the
+public release gate, and their historical results cannot be reproduced
+from the public checkout alone. See [Provenance](PROVENANCE.md#public-validation-versus-withheld-comparison-files)
+and the [public release gate](RELEASE-GATE.md) for the complete inventory and
+reproducible checks.
 
 | File | Rows | SHA-256 |
 | --- | ---: | --- |
@@ -46,6 +54,8 @@ Implementation inventory: `Sources/Nirayana/Ayanamsa.swift` and
 `python/nirayana/ayanamsa.py` contain only the maintainer-supplied numbers and
 the existing IAU 2006 propagation via pinned ERFA. API adapters and vector
 runners forward the explicit mode. Tests check exact anchor adoption, selection,
-nutation, sidereal propagation and all 230 supplied reference rows in both
-languages. The reference is used for compatibility validation, not as a source
-for the independently implemented precession algorithm.
+nutation and sidereal propagation. The historical local validation checked
+all 230 supplied reference rows in Swift and Python; tests requiring these
+withheld files are skipped in the public checkout. The reference was used for
+compatibility validation, not as a source for the independently implemented
+precession algorithm.
