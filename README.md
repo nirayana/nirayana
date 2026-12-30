@@ -132,6 +132,7 @@ The [public release gate](docs/RELEASE-GATE.md) runs all 10 files / 2,807 rows i
 These describe the recorded checks, not every possible date and setting. The historical suite also used 12 numerical comparison files (4,979 rows) withheld pending redistribution clearance; those results are not independently reproducible from this checkout alone. [Accuracy and limitations](docs/ACCURACY.md) · [Provenance and withheld-file inventory](docs/PROVENANCE.md).
 
 A separate [Skyfield comparison](docs/SKYFIELD-COMPARISON.md) checks implementation agreement on a shared DE440s kernel using matched geometric and astrometric conventions.
+The [public sidereal audit](docs/PUBLIC-SIDEREAL-AUDIT.md) reproduces the disclosed mean-of-date sidereal convention with JPL Horizons directions and an independently evaluated precession polynomial.
 
 ## Built with Nirayana
 
