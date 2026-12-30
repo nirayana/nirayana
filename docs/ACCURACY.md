@@ -2,9 +2,13 @@
 
 The full record behind the summary in the [README](../README.md).
 
+**Public evidence:** the [release gate](RELEASE-GATE.md) runs the complete public [manifest](../tests/vectors/manifest.json), 10 files / 2,807 rows. It includes 665 JPL Horizons position rows, 324 JPL Horizons/ERFA chart-angle rows, 192 rise/set rows and 604 NASA eclipse-canon enumeration rows (containing 683 solar and 698 lunar events). The 256 supplied sidereal-time rows are also public.
+
+**Historical evidence:** the broader suite used 22 files / 7,786 rows; 12 files / 4,979 rows are withheld pending redistribution clearance. The table below includes both public results and earlier comparison reports, not only checks reproducible from the public checkout. The [provenance inventory](PROVENANCE.md#public-validation-versus-withheld-comparison-files) identifies each withheld file. Historical validation-team and code-similarity reports are maintainer-supplied reports, not independently verified human audits.
+
 ## Accuracy and validation
 
-| Milestone / quantity | Independent authority | Validated inputs | Worst error / result |
+| Milestone / quantity | Reference / source | Validated inputs | Reported worst error / result |
 | --- | --- | ---: | --- |
 | M1 SPK states | JPL testpo.440 | 11,354 supported components over full coverage; 412 committed CI components | 7.11×10⁻¹⁵ au position; 2.08×10⁻¹⁷ au/day velocity; published 10⁻¹³ bound met |
 | M1 calendar | JPL Horizons and independent reference implementation | 12 + 78 rows, both calendar directions including weekday | Exact |
@@ -13,7 +17,7 @@ The full record behind the summary in the [README](../README.md).
 | M2 ayanamsa compatibility | Independent reference implementation | 230 rows, five fitted J2000 anchors | 0.001005″; fitted, not published |
 | M2 reference positions/pipeline | Independent reference implementation | 1,152 position + 420 pipeline rows; separate 1,152 analytic parity rows are descriptive | Planet/Moon coordinates and distances pass; mean node up to 0.31″ and heliocentric up to 0.641672″ are declared conventions; reference rates informational |
 | M3 sidereal time | ERFA IAU 2006/2000A | 256 supplied rows, plus 324 recorded orientation rows | 1.3×10⁻⁹ s against ERFA |
-| M3 angles and sidereal bodies | JPL Horizons/ERFA and independent reference implementation | 324 independent angle rows; 760 supplied angle + 384 body rows | Ascendant 0.053780″ maximum in combined gate; exact cusps and supported polar statuses; one 400° rejection expectation replaced by an explicit normalization check |
+| M3 angles and sidereal bodies | JPL Horizons/ERFA and supplied Swiss Ephemeris comparisons | 324 public angle rows; 760 withheld angle + 384 withheld body rows | Ascendant 0.053780″ maximum in historical combined gate; exact cusps and supported polar statuses; one 400° rejection expectation replaced by an explicit normalization check |
 | M4 rise/set | JPL Horizons | 192 timed rows | 0.030448 s below 60°; 0.347305″ altitude residual at higher latitude |
 | M4 event conventions | Independent reference implementation | 348 status rows, including 172 timed events | All statuses; 7.613603 s with refraction, 0.131001 s without; declared refraction-model difference |
 | M5 eclipses | NASA Five Millennium Canons | 683 solar + 698 lunar events; 604 enumeration rows | Exact counts/types; greatest/maximum TT error 0.610 s solar, 15.370 s lunar |
@@ -65,11 +69,10 @@ errors and failures. See [the M2 report](M2-REPORT.md) and [M1 report](M1-REPORT
 
 NASA eclipse-canon enumeration covers every event in DE440s: 683 solar and
 698 lunar eclipses, with exact counts/types and maximum TT errors of 0.61 s
-and 15.37 s respectively. See [the full table](M5-CANON.md). The independent
-validation team reports 78 exact calendar matches against external keys,
-including weekdays, and now 2,954 M2 external keys with the model-specific
+and 15.37 s respectively. See [the full table](M5-CANON.md). The historical maintainer-supplied comparison report records 78 exact calendar matches against external keys,
+including weekdays, and 2,954 M2 external keys with the model-specific
 residuals detailed in the M2 report; see provenance for the reported similarity scan. The
-four M2 files have now been imported with verified hashes and rerun locally.
+four M2 files were imported with verified hashes and rerun locally before public release; they are among the withheld files.
 All 230 ayanamsa keys pass, with maximum error 0.00100495 arcsec; the documented
 heliocentric residuals remain visible in the M2 report and are now classified
 as convention-divergent after independent Horizons checks (max 0.000003″).

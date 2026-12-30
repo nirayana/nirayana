@@ -14,6 +14,8 @@
 
 *Nir-ayana* means "without the drift". The spring equinox slides through the stars by about 50″ a year. Tropical astrology measures from the equinox, sidereal astrology from the stars. Nirayana does both. [See the difference in Playground](https://nirayana.org/playground/).
 
+For common sky calculations, start with the native APIs, browser Playground, CLI or MCP rather than assembling the astronomical math yourself.
+
 ## Install
 
 | For | Run |
@@ -117,15 +119,17 @@ It has **no asteroids, no fixed stars, and one house system** (whole sign). It g
 
 ## Accuracy and validation
 
+The [public release gate](docs/RELEASE-GATE.md) runs all 10 files / 2,807 rows in the [committed manifest](tests/vectors/manifest.json), with downloaded JPL data. The following are reported comparisons; the rising-sign figure is from the broader historical suite, not the public-only gate.
+
 | What | Checked against | Largest difference |
 | --- | --- | --- |
 | Planet and Moon longitude | JPL Horizons, 665 rows | 0.022767″ |
-| Rising sign | JPL Horizons, ERFA and an independent implementation | 0.053780″ |
+| Rising sign | Historical combined gate (JPL Horizons, ERFA and supplied Swiss Ephemeris comparisons) | 0.053780″ |
 | Rise and set, below 60° latitude | JPL Horizons, 192 timed rows | 0.030448 s |
 | Solar eclipses, time of greatest or maximum | NASA's eclipse canon, 683 events | 0.610 s |
 | Lunar eclipses, time of greatest or maximum | NASA's eclipse canon, 698 events | 15.370 s |
 
-These describe our published checks, not every possible date and setting. [The full table, what the claims mean, and how fast it runs](docs/ACCURACY.md). To run the checks yourself, see [the release gate](docs/RELEASE-GATE.md).
+These describe the recorded checks, not every possible date and setting. The historical suite also used 12 numerical comparison files (4,979 rows) withheld pending redistribution clearance; those results are not independently reproducible from this checkout alone. [Accuracy and limitations](docs/ACCURACY.md) · [Provenance and withheld-file inventory](docs/PROVENANCE.md).
 
 A separate [Skyfield comparison](docs/SKYFIELD-COMPARISON.md) checks implementation agreement on a shared DE440s kernel using matched geometric and astrometric conventions.
 
@@ -148,6 +152,10 @@ Made something? [Tell us](https://github.com/nirayana/nirayana/issues).
 | [Data files](docs/KERNELS.md) | Sizes, years covered and smaller files for apps |
 | [What's new in 1.2.0](docs/releases/1.2.0.md) | Release notes |
 | [Contributing](CONTRIBUTING.md) | Setup, tests and rules for sources |
+
+## Authorship
+
+Nirayana was developed and documented with AI assistance. The maintainer is responsible for its code and claims; AI assistance is not an independent audit.
 
 ## Licence
 

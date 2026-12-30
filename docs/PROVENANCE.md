@@ -4,6 +4,8 @@ This document records both the current public validation corpus and historical
 work with a larger, non-public comparison suite. Historical results are not
 claims that every underlying test vector can be downloaded from this repository.
 
+Historical references below to a “validation team” or similarity scan record the maintainer-supplied comparison reports as received, not evidence of an independently verified human audit. Scan output, scope and settings were not supplied; the project did not rerun those scans. AI tools assisted development and documentation, as disclosed in the [README](../README.md#authorship).
+
 ## Maintainer-supplied ayanamsa compatibility anchors
 
 **The reference implementation is Swiss Ephemeris 2.10.03**, reading
