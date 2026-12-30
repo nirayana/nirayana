@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Test the public library, not desktop-only executables.
+version: 1
+builder:
+  configs:
+    - {platform: ios, swift_version: '6.2', scheme: Nirayana}
+    - {platform: ios, swift_version: '6.3', scheme: Nirayana}
+    - {platform: ios, scheme: Nirayana}
+    - {platform: visionos, swift_version: '6.2', scheme: Nirayana}
+    - {platform: visionos, swift_version: '6.3', scheme: Nirayana}
+    - {platform: visionos, scheme: Nirayana}
+    - {platform: tvos, swift_version: '6.2', scheme: Nirayana}
+    - {platform: tvos, swift_version: '6.3', scheme: Nirayana}
+    - {platform: tvos, scheme: Nirayana}
+    - {platform: watchos, swift_version: '6.2', scheme: Nirayana}
+    - {platform: watchos, swift_version: '6.3', scheme: Nirayana}
+    - {platform: watchos, scheme: Nirayana}
+    - {platform: macos-xcodebuild, swift_version: '6.2', scheme: Nirayana}
+    - {platform: macos-xcodebuild, swift_version: '6.3', scheme: Nirayana}
+    - {platform: macos-xcodebuild, scheme: Nirayana}
+    - {platform: wasm, swift_version: '6.2', target: Nirayana}
+    - {platform: wasm, swift_version: '6.3', target: Nirayana}
+    - {platform: wasm, target: Nirayana}
+    - {platform: android, swift_version: '6.2', target: Nirayana}
+    - {platform: android, swift_version: '6.3', target: Nirayana}
+    - {platform: android, target: Nirayana}

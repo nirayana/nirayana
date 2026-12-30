@@ -23,6 +23,8 @@
 | TypeScript, in browsers or Node 22, 24 and 26 | `npm install nirayana` |
 | Swift 6, on iOS 18, macOS 14 or Linux | `.package(url: "https://github.com/nirayana/nirayana.git", from: "1.2.0")` |
 
+The Swift library supports iOS 18, macOS 14 and Linux. The command-line tool and benchmarks target macOS and Linux; use the library product, not the desktop executable, in apps. Other Swift platforms are not currently part of our support commitment.
+
 The libraries read planet positions from a data file that JPL publishes. Download it once (33 MB, years 1850 to 2149):
 
 ```sh
