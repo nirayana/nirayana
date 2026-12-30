@@ -23,7 +23,9 @@ For common sky calculations, start with the native APIs, browser Playground, CLI
 | Terminal | `brew install nirayana/tap/nirayana` |
 | Python 3.11 to 3.15 | `pip install nirayana` |
 | TypeScript, in browsers or Node 22, 24 and 26 | `npm install nirayana` |
-| Swift 6, on iOS 18, macOS 14 or Linux | `.package(url: "https://github.com/nirayana/nirayana.git", from: "1.2.0")` |
+| Swift 6, on iOS 18, macOS 14 or Linux | `.package(url: "https://github.com/nirayana/nirayana.git", from: "1.2.1")` |
+
+The Swift library supports iOS 18, macOS 14 and Linux. The command-line tool and benchmarks target macOS and Linux; use the library product, not the desktop executable, in apps. Other Swift platforms are not currently part of our support commitment.
 
 The libraries read planet positions from a data file that JPL publishes. Download it once (33 MB, years 1850 to 2149):
 
@@ -151,7 +153,7 @@ Made something? [Tell us](https://github.com/nirayana/nirayana/issues).
 | [Conventions](docs/CONVENTIONS.md) | The choices behind the numbers |
 | [Moving to Nirayana](docs/ADOPTION.md) | Replacing another library |
 | [Data files](docs/KERNELS.md) | Sizes, years covered and smaller files for apps |
-| [What's new in 1.2.0](docs/releases/1.2.0.md) | Release notes |
+| [What's new in 1.2.1](docs/releases/1.2.1.md) | Release notes |
 | [Contributing](CONTRIBUTING.md) | Setup, tests and rules for sources |
 
 ## Authorship

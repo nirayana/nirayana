@@ -2,6 +2,14 @@
 
 1.2.0 is the first public release. Earlier versions were development milestones, and their tags are not in this repository.
 
+## 1.2.1
+
+- Select the public Swift library for Swift Package Index compatibility checks instead of the desktop executable and benchmark targets.
+- Add iOS device/simulator and macOS Xcode library scheme checks; retain the SwiftPM desktop builds and tests.
+- Clarify platform support and publish reproducible, separately scoped cross-engine and sidereal-convention evidence.
+
+Numerical algorithms, API, data and validation keys are unchanged from 1.2.0.
+
 ## 1.2.0
 
 - Adds a pure TypeScript package in `typescript/`, for Node and browsers, with the same defaults and no runtime dependencies. See docs/TYPESCRIPT.md.

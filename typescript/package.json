@@ -1,6 +1,6 @@
 {
   "name": "nirayana",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Sidereal ephemeris in pure TypeScript on NASA JPL DE440: positions, rise and set, eclipses, calendars and chart angles",
   "keywords": [
     "ephemeris",

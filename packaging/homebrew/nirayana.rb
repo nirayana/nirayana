@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
 # Template for nirayana/homebrew-tap. An archive cannot contain its own checksum,
-# so replace the placeholder there with the SHA-256 of the 1.2.0 archive.
+# so replace the placeholder there with the SHA-256 of the 1.2.1 archive.
 class Nirayana < Formula
   desc "Planetary positions, chart angles, rise and set times, and eclipses"
   homepage "https://github.com/nirayana/nirayana"
-  url "https://github.com/nirayana/nirayana/archive/refs/tags/1.2.0.tar.gz"
+  url "https://github.com/nirayana/nirayana/archive/refs/tags/1.2.1.tar.gz"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license all_of: ["MIT", "BSD-3-Clause", "CC-BY-4.0"]
 

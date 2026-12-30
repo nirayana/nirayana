@@ -3,7 +3,7 @@ import Foundation
 import Nirayana
 
 /// Must equal the release tag; the Homebrew formula tests it.
-let cliVersion = "1.2.0"
+let cliVersion = "1.2.1"
 
 /// Everything a command reads from or writes to its surroundings, so tests can replace it.
 struct Context {
