@@ -27,6 +27,8 @@ For common sky calculations, start with the native APIs, browser Playground, CLI
 
 The Swift library supports iOS 18, macOS 14 and Linux. The command-line tool and benchmarks target macOS and Linux; use the library product, not the desktop executable, in apps. Other Swift platforms are not currently part of our support commitment.
 
+The Swift library supports iOS 18, macOS 14 and Linux. The command-line tool and benchmarks target macOS and Linux; use the library product, not the desktop executable, in apps. Other Swift platforms are not currently part of our support commitment.
+
 The libraries read planet positions from a data file that JPL publishes. Download it once (33 MB, years 1850 to 2149):
 
 ```sh
